@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#1d4ed8"/>
+<meta name="format-detection" content="telephone=no"/>
+<title>MANMIN LICENSE — MOBILE</title>
+<style>
+/* ============================================================
+   MANMIN LICENSE DASHBOARD — 모바일 전용본
+   · 외부 요청 0건(폰트·스크립트 CDN 없음) — 오프라인·NAS 직접열람 대응
+   · 자바스크립트 없이 전체 내용 표시 — 필터·번호가리기는 CSS만으로 동작
+   · 기준일 2026-07-27 / 출처 국가기술자격취득확인서25.pdf 외
+   ============================================================ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",
+    "맑은 고딕","Noto Sans KR","Nanum Gothic",sans-serif;
+  word-break:keep-all;overflow-x:hidden}
+.mono{font-family:ui-monospace,Menlo,Consolas,"D2Coding",monospace}
+
+/* 헤더 */
+header{background:#0f172a;background:linear-gradient(135deg,#0f172a,#1e3a5f 55%,#1d4ed8);
+  color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 16px 18px}
+h1{margin:0;font-size:19px;font-weight:900;letter-spacing:.04em;line-height:1.25}
+.sub{font-size:12px;color:#bfdbfe;margin-top:5px;font-weight:500}
+.bdg{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.bdg span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+  border-radius:99px;padding:5px 11px;font-size:11px;font-weight:700}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+.kpi div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);
+  border-radius:11px;padding:10px 12px}
+.kpi b{display:block;font-size:22px;font-weight:900;line-height:1.2}
+.kpi i{font-style:normal;font-size:10.5px;color:#cbd5e1;font-weight:600}
+
+main{padding:16px 14px calc(env(safe-area-inset-bottom) + 34px)}
+section{margin-bottom:26px}
+h2{font-size:16px;font-weight:800;margin:0 0 11px;padding-left:9px;
+  border-left:4px solid #1d4ed8;line-height:1.3}
+h2.o{border-color:#ca8a04} h2.t{border-color:#0f766e} h2.g{border-color:#15803d}
+h2 em{font-style:normal;font-size:11px;color:#6b7280;font-weight:700;margin-left:6px}
+
+/* CSS 전용 필터 — 라디오 + 형제 선택자 */
+.fin{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips label{display:inline-flex;align-items:center;gap:5px;min-height:40px;
+  padding:9px 14px;border:1px solid #d1d5db;border-radius:99px;background:#fff;
+  font-size:13px;font-weight:700;color:#374151;cursor:pointer}
+.chips label b{font-size:10.5px;opacity:.65}
+#f0:checked~.chips label[for=f0],#f1:checked~.chips label[for=f1],
+#f2:checked~.chips label[for=f2],#f3:checked~.chips label[for=f3],
+#f4:checked~.chips label[for=f4],#f5:checked~.chips label[for=f5]
+{background:#0f172a;border-color:#0f172a;color:#fff}
+#f1:checked~.list .c:not(.arch),#f2:checked~.list .c:not(.mech),
+#f3:checked~.list .c:not(.safe),#f4:checked~.list .c:not(.civil),
+#f5:checked~.list .c:not(.intl){display:none}
+
+/* 번호 가리기 — 체크박스 */
+.mrow{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.mrow label{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;
+  border:1px solid #d1d5db;border-radius:9px;background:#fff;font-size:12.5px;font-weight:700;
+  color:#374151;cursor:pointer}
+#mk:checked~.mrow label{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+#mk:checked~.list .no{color:transparent;text-shadow:0 0 8px rgba(15,23,42,.6);user-select:none}
+
+/* 자격 카드 */
+.c{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1d4ed8;border-radius:10px;
+  padding:14px 15px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.c.mech{border-left-color:#0f766e} .c.safe{border-left-color:#b91c1c}
+.c.civil{border-left-color:#15803d} .c.intl{border-left-color:#c2410c}
+.c.old{border-left-color:#94a3b8;background:#fcfcfd}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
+.nm{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.en{font-size:10.5px;color:#94a3b8;font-weight:600;margin-top:2px}
+.fl{flex:0 0 auto;font-size:10px;font-weight:800;padding:4px 9px;border-radius:6px;
+  background:#eff6ff;color:#1d4ed8}
+.mech .fl{background:#f0fdfa;color:#0f766e} .safe .fl{background:#fef2f2;color:#b91c1c}
+.civil .fl{background:#f0fdf4;color:#15803d} .intl .fl{background:#fff7ed;color:#c2410c}
+table{width:100%;border-collapse:collapse;margin-top:11px;padding-top:0;
+  border-top:1px dashed #e2e8f0}
+th{text-align:left;font-size:11.5px;color:#6b7280;font-weight:600;padding:3px 0;
+  width:72px;vertical-align:top}
+td{text-align:right;font-size:12.5px;font-weight:600;color:#374151;padding:3px 0;
+  word-break:break-all}
+.memo{font-size:11px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;
+  border-radius:6px;padding:7px 9px;margin-top:9px;line-height:1.55}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.tg{font-size:10px;font-weight:800;padding:3px 8px;border-radius:5px;background:#f1f5f9;color:#6b7280}
+.tg.top{background:#fef3c7;color:#92400e}
+.tg.ok{background:#dcfce7;color:#15803d}
+.tg.hi{background:#f1f5f9;color:#64748b}
+
+/* 진행중 */
+.p{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #ca8a04;border-radius:10px;
+  padding:14px 15px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.p .ph{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.p .pn{font-size:15px;font-weight:800}
+.p .ps{font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:6px;
+  background:#fef9c3;color:#854d0e}
+.bw{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:11px}
+.bf{height:100%;background:#ca8a04;border-radius:99px}
+.pd{font-size:11.5px;color:#6b7280;margin-top:8px;line-height:1.55}
+
+/* 등급 · 교육 */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gi{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:center}
+.gi b{display:block;font-size:13.5px;font-weight:800;margin-bottom:5px}
+.gi span{font-size:10.5px;font-weight:800;background:#eff6ff;color:#1d4ed8;
+  border-radius:99px;padding:3px 10px;display:inline-block}
+.ex{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.ex b{font-size:13.5px;font-weight:800}
+.ex p{margin:4px 0 0;font-size:11.5px;color:#6b7280;line-height:1.55}
+
+/* 타임라인 */
+.tl{position:relative;padding-left:24px}
+.tl:before{content:'';position:absolute;left:6px;top:5px;bottom:5px;width:2px;background:#cbd5e1}
+.ti{position:relative;padding-bottom:13px}
+.ti:before{content:'';position:absolute;left:-23px;top:5px;width:10px;height:10px;
+  border-radius:50%;background:#fff;border:3px solid #1d4ed8}
+.ty{font-size:12px;font-weight:900;color:#1d4ed8}
+.tb{font-size:13px;color:#374151;font-weight:600}
+
+details{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:0 14px;margin-top:8px}
+summary{cursor:pointer;font-size:13.5px;font-weight:800;padding:13px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';float:right;color:#94a3b8;font-weight:700}
+details[open] summary:after{content:'－'}
+details .dc{font-size:12px;color:#4b5563;line-height:1.75;padding:0 0 14px;
+  border-top:1px dashed #e2e8f0;margin-top:2px;padding-top:11px}
+.note{font-size:11.5px;color:#6b7280;background:#fffbeb;border:1px solid #fde68a;
+  border-radius:9px;padding:11px 12px;line-height:1.65}
+footer{text-align:center;font-size:10.5px;color:#94a3b8;line-height:1.7;
+  border-top:1px solid #e2e8f0;padding:16px 0 0;margin-top:8px}
+
+@media (min-width:600px){
+  main{max-width:720px;margin:0 auto}
+  header{padding-left:24px;padding-right:24px}
+  .kpi{grid-template-columns:repeat(4,1fr)}
+  h1{font-size:23px}
+}
+@media print{
+  body{background:#fff}
+  .chips,.mrow,.fin{display:none!important}
+  .c,.p{break-inside:avoid;box-shadow:none}
+  #mk:checked~.list .no{color:#374151;text-shadow:none}
+  details{border:none} details .dc{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MANMIN LICENSE</h1>
+  <div class="sub">건축사 김만민 · ㈜대성건축사사무소 이사 · 전북 익산</div>
+  <div class="bdg">
+    <span>건축사 제20072호</span><span>CVS 202307010</span><span>VMP2508-C864</span>
+  </div>
+  <div class="kpi">
+    <div><i>총 보유 자격</i><b>15<small style="font-size:12px"> 종</small></b></div>
+    <div><i>국가기술자격</i><b>9<small style="font-size:12px"> 종</small></b></div>
+    <div><i>특급기술자</i><b>5<small style="font-size:12px"> 분야</small></b></div>
+    <div><i>자격 이력</i><b>34<small style="font-size:12px"> 년</small></b></div>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <h2>보유 자격 현황<em>15건 · 최신순</em></h2>
+
+  <input type="radio" name="f" id="f0" class="fin" checked/>
+  <input type="radio" name="f" id="f1" class="fin"/>
+  <input type="radio" name="f" id="f2" class="fin"/>
+  <input type="radio" name="f" id="f3" class="fin"/>
+  <input type="radio" name="f" id="f4" class="fin"/>
+  <input type="radio" name="f" id="f5" class="fin"/>
+  <input type="checkbox" id="mk" class="fin"/>
+
+  <div class="chips">
+    <label for="f0">전체 <b>15</b></label>
+    <label for="f1">건축 <b>2</b></label>
+    <label for="f2">기계 <b>5</b></label>
+    <label for="f3">안전 <b>3</b></label>
+    <label for="f4">토목 <b>2</b></label>
+    <label for="f5">국제 <b>3</b></label>
+  </div>
+  <div class="mrow"><label for="mk">번호 가리기 (화면 공유용)</label></div>
+
+  <div class="list">
+
+    <div class="c intl">
+      <div class="ct"><div><div class="nm">VMP</div><div class="en">가치혁신전문가 · Value Methodology Practitioner</div></div><span class="fl">국제</span></div>
+      <table>
+        <tr><th>발급일</th><td>2025-08-31</td></tr>
+        <tr><th>등록번호</th><td class="no mono">VMP2508-C864</td></tr>
+        <tr><th>인증기간</th><td class="mono">2025-09-01 ~ 2027-08-31</td></tr>
+        <tr><th>발급기관</th><td>(사)한국가치경영협회(SKVM)</td></tr>
+      </table>
+      <div class="memo">CVS 유효기간과 연동. 최초 등록번호 VMP2307-C340 (2023-07-28 ~ 2025-07-31)</div>
+      <div class="cf"><span class="tg">국내인증</span><span class="tg ok">유효 · 2027-08-31까지</span></div>
+    </div>
+
+    <div class="c intl">
+      <div class="ct"><div><div class="nm">CVS</div><div class="en">Certified Value Specialist</div></div><span class="fl">국제</span></div>
+      <table>
+        <tr><th>발급일</th><td>2023-07-28</td></tr>
+        <tr><th>인증번호</th><td class="no mono">202307010</td></tr>
+        <tr><th>유효기간</th><td class="mono">~ 2027-07-31</td></tr>
+        <tr><th>발급기관</th><td>SAVE International® CB</td></tr>
+      </table>
+      <div class="memo">2025년 갱신본 기준 2027-07-31까지 유효(최초 증서는 2025-07-31 만료). 증서에 발급일 미표기 — 인증번호·VMP 최초 인증일 기준 표기</div>
+      <div class="cf"><span class="tg top">국제인증</span><span class="tg ok">유효 · 2027-07-31까지</span></div>
+    </div>
+
+    <div class="c intl old">
+      <div class="ct"><div><div class="nm">VMA</div><div class="en">Value Methodology Associate</div></div><span class="fl">국제</span></div>
+      <table>
+        <tr><th>발급일</th><td>2022-11-01</td></tr>
+        <tr><th>인증번호</th><td class="no mono">202211357</td></tr>
+        <tr><th>인증기간</th><td class="mono">2022-11-01 ~ 2024-11-30</td></tr>
+        <tr><th>발급기관</th><td>SAVE Int'l® Korea Branch</td></tr>
+      </table>
+      <div class="cf"><span class="tg">국제인증</span><span class="tg hi">이력 · 상위자격 대체</span></div>
+    </div>
+
+    <div class="c arch">
+      <div class="ct"><div><div class="nm">건축사</div></div><span class="fl">건축</span></div>
+      <table>
+        <tr><th>취득일</th><td>2015-12-30</td></tr>
+        <tr><th>자격번호</th><td class="no mono">제20072호</td></tr>
+        <tr><th>발급기관</th><td>국토교통부</td></tr>
+      </table>
+      <div class="cf"><span class="tg top">국가전문자격</span><span class="tg">취득 10년차</span></div>
+    </div>
+
+    <div class="c arch">
+      <div class="ct"><div><div class="nm">건축산업기사</div></div><span class="fl">건축</span></div>
+      <table>
+        <tr><th>합격일</th><td>2012-11-23</td></tr>
+        <tr><th>등록번호</th><td class="no mono">12203140439R</td></tr>
+        <tr><th>발급기관</th><td>한국산업인력공단</td></tr>
+      </table>
+      <div class="cf"><span class="tg">산업기사</span><span class="tg">취득 13년차</span></div>
+    </div>
+
+    <div class="c safe">
+      <div class="ct"><div><div class="nm">소방기술경력수첩</div></div><span class="fl">안전</span></div>
+      <table>
+        <tr><th>발급일</th><td>2007-09-13</td></tr>
+        <tr><th>수첩번호</th><td class="no mono">11-200709-0004</td></tr>
+        <tr><th>발급기관</th><td>한국소방시설협회</td></tr>
+      </table>
+      <div class="cf"><span class="tg">경력수첩</span><span class="tg">등록 18년차</span></div>
+    </div>
+
+    <div class="c mech">
+      <div class="ct"><div><div class="nm">공조냉동기계기사</div></div><span class="fl">기계</span></div>
+      <table>
+        <tr><th>합격일</th><td>2005-11-07</td></tr>
+        <tr><th>등록번호</th><td class="no mono">05203140305F</td></tr>
+        <tr><th>발급기관</th><td>한국산업인력공단</td></tr>
+      </table>
+      <div class="cf"><span class="tg">기사</span><span class="tg">취득 20년차</span></div>
+    </div>
+
+    <div class="c civil">
+      <div class="ct"><div><div class="nm">건축사보</div></div><span class="fl">토목</span></div>
+      <table>
+        <tr><th>발급일</th><td>2004-11-04</td></tr>
+        <tr><th>등록번호</th><td class="no mono">A2004-01485 (전북1038호)</td></tr>
+        <tr><th>발급기관</th><td>대한건축사협회</td></tr>
+      </table>
+      <div class="cf"><span class="tg">경력수첩</span><span class="tg">등록 21년차</span></div>
+    </div>
+
+    <div class="c mech">
+      <div class="ct"><div><div class="nm">건축설비기사</div></div><span class="fl">기계</span></div>
+      <table>
+        <tr><th>합격일</th><td>2003-12-08</td></tr>
+        <tr><th>등록번호</th><td class="no mono">03204140822A</td></tr>
+        <tr><th>발급기관</th><td>한국산업인력공단</td></tr>
+      </table>
+      <div class="cf"><span class="tg">기사</span><span class="tg">취득 22년차</span></div>
+    </div>
+
+    <div class="c safe">
+      <div class="ct"><div><div class="nm">소방설비기사(전기분야)</div></div><span class="fl">안전</span></div>
+      <table>
+        <tr><th>합격일</th><td>2003-06-09</td></tr>
+        <tr><th>등록번호</th><td class="no mono">03201141079C</td></tr>
+        <tr><th>발급기관</th><td>한국산업인력공단</td></tr>
+      </table>
+      <div class="cf"><span class="tg">기사</span><span class="tg">취득 23년차</span></div>
+    </div>
+
+    <div class="c civil">
+      <div class="ct"><div><div class="nm">토목기사</div></div><span class="fl">토목</span></div>
+      <table>
+        <tr><th>합격일</th><td>1998-10-12</td></tr>
+        <tr><th>등록번호</th><td class="no mono">98205140234Q</td></tr>
+        <tr><th>발급기관</th><td>한국산업인력공단</td></tr>
+      </table>
+      <div class="cf"><span class="tg">기사</span><span class="tg">취득 27년차</span></div>
+    </div>
+
+    <div class="c safe">
+      <div class="ct"><div><div class="nm">소방설비기사(기계분야)</div></div><span class="fl">안전</span></div>
+      <table>
+        <tr><th>합격일</th><td>1998-03-30</td></tr>
+        <tr><th>등록번호</th><td class="no mono">98201130145J</td></tr>
+        <tr><th>발급기관</th><td>한국산업인력공단</td></tr>
+      </table>
+      <div class="cf"><span class="tg">기사</span><span class="tg">취득 28년차</span></div>
+    </div>
+
+    <div class="c mech">
+      <div class="ct"><div><div class="nm">건설기계설비기사</div></div><span class="fl">기계</span></div>
+      <table>
+        <tr><th>합격일</th><td>1997-08-04</td></tr>
+        <tr><th>등록번호</th><td class="no mono">97204140044E</td></tr>
+        <tr><th>발급기관</th><td>한국산업인력공단</td></tr>
+      </table>
+      <div class="cf"><span class="tg">기사</span><span class="tg">취득 29년차</span></div>
+    </div>
+
+    <div class="c mech">
+      <div class="ct"><div><div class="nm">일반기계기사</div></div><span class="fl">기계</span></div>
+      <table>
+        <tr><th>합격일</th><td>1997-06-09</td></tr>
+        <tr><th>등록번호</th><td class="no mono">97203140011O</td></tr>
+        <tr><th>발급기관</th><td>한국산업인력공단</td></tr>
+      </table>
+      <div class="cf"><span class="tg">기사</span><span class="tg">취득 29년차</span></div>
+    </div>
+
+    <div class="c mech">
+      <div class="ct"><div><div class="nm">건설기계설비산업기사</div></div><span class="fl">기계</span></div>
+      <table>
+        <tr><th>합격일</th><td>1992-12-28</td></tr>
+        <tr><th>등록번호</th><td class="no mono">92207140108T</td></tr>
+        <tr><th>발급기관</th><td>한국산업인력공단</td></tr>
+      </table>
+      <div class="cf"><span class="tg">산업기사</span><span class="tg">취득 33년차</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2 class="o">진행 중 · 부분합격</h2>
+  <div class="p">
+    <div class="ph"><span class="pn">건축물에너지평가사</span><span class="ps">1차 합격 · 2차 미완료</span></div>
+    <div class="bw"><div class="bf" style="width:50%"></div></div>
+    <div class="pd">2015년 1차 합격 후 2차시험 응시(2015-12-06, 잠신고). 자료: 10.에평사자 · 03.시험계획</div>
+  </div>
+  <div class="p">
+    <div class="ph"><span class="pn">에너지관리기사</span><span class="ps">준비 중</span></div>
+    <div class="bw"><div class="bf" style="width:22%"></div></div>
+    <div class="pd">출제기준 2024-01-01 ~ 2027-12-31 적용. 자료: 11.관리기사(2006~2015 기출·요점정리)</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="t">기술자 등급 — 전 분야 특급</h2>
+  <div class="g2">
+    <div class="gi"><b>건축</b><span>특급기술자</span></div>
+    <div class="gi"><b>구조</b><span>특급기술자</span></div>
+    <div class="gi"><b>기계설비</b><span>특급기술자</span></div>
+    <div class="gi"><b>소방</b><span>특급기술자</span></div>
+    <div class="gi"><b>토목</b><span>특급기술자</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="o">교육 이수 · 회원</h2>
+  <div class="ex"><b>VMF-2 수료</b>
+    <p>Value Methodology Fundamentals 2 (32시간) · No.230101<br/>2023-01-17 ~ 2023-01-20 · SAVE International® 승인과정</p></div>
+  <div class="ex"><b>SKVM 회원</b>
+    <p>회원번호 S22092001 · 2022-09-20 등록 (24.04 회원증 별도 보유)<br/>(사)한국가치경영협회</p></div>
+</section>
+
+<section>
+  <h2 class="g">취득 타임라인</h2>
+  <div class="tl">
+    <div class="ti"><div class="ty">2025</div><div class="tb">VMP 갱신(VMP2508-C864)</div></div>
+    <div class="ti"><div class="ty">2023</div><div class="tb">CVS · VMP · VMF-2 수료</div></div>
+    <div class="ti"><div class="ty">2022</div><div class="tb">VMA · SKVM 회원 등록</div></div>
+    <div class="ti"><div class="ty">2015</div><div class="tb">건축사</div></div>
+    <div class="ti"><div class="ty">2012</div><div class="tb">건축산업기사</div></div>
+    <div class="ti"><div class="ty">2007</div><div class="tb">소방기술경력수첩</div></div>
+    <div class="ti"><div class="ty">2005</div><div class="tb">공조냉동기계기사</div></div>
+    <div class="ti"><div class="ty">2004</div><div class="tb">건축사보</div></div>
+    <div class="ti"><div class="ty">2003</div><div class="tb">건축설비기사 · 소방설비기사(전기분야)</div></div>
+    <div class="ti"><div class="ty">1998</div><div class="tb">토목기사 · 소방설비기사(기계분야)</div></div>
+    <div class="ti"><div class="ty">1997</div><div class="tb">건설기계설비기사 · 일반기계기사</div></div>
+    <div class="ti"><div class="ty">1992</div><div class="tb">건설기계설비산업기사</div></div>
+  </div>
+</section>
+
+<section>
+  <details>
+    <summary>데이터 기준 및 정정 내역</summary>
+    <div class="dc">
+      · 국가기술자격 9종은 <b>국가기술자격취득확인서(2025-05-23, 정부24 발급)</b> 기준.
+        민자격증.xls의 오기 3건 정정 — 건축산업기사 합격일 2013-11-23 → <b>2012-11-23</b>,
+        공조냉동기계기사 0520314035F → <b>05203140305F</b>, 토목기사 98205140234O → <b>98205140234Q</b><br/>
+      · 종목명 정정 — 건설기계기사 → <b>건설기계설비기사</b>, 건설기계산업기사 → <b>건설기계설비산업기사</b><br/>
+      · CVS·VMP는 2025년 갱신본 기준 모두 유효(2027-07-31 / 2027-08-31, 상호 연동).
+        VMA(202211357)는 2024-11-30 종료된 이력 자격<br/>
+      · 건축사보·소방기술경력수첩은 경력수첩, VMF-2·SKVM 회원증은 교육이수·회원으로 분류<br/>
+      · 출처: 국가기술자격취득확인서25.pdf, 건축사자격증.pdf, CVS 02 자격증.JPG, VMP 02 자격증.JPG,
+        VMA 자격증.pdf, 30.VMF-02 03.01.pdf, SKVM회원증 22.09.pdf
+    </div>
+  </details>
+  <details>
+    <summary>모바일 전용본 안내</summary>
+    <div class="dc">
+      이 파일은 <b>외부 인터넷 요청이 전혀 없고 자바스크립트를 쓰지 않습니다.</b>
+      NAS·파일앱·카카오톡 인앱 브라우저 등 스크립트가 차단되는 환경에서도 모든 내용이 그대로 표시됩니다.
+      분야 필터와 번호 가리기는 CSS만으로 동작합니다.<br/>
+      데스크톱에서는 검색·정렬·D-day 자동계산이 포함된
+      <a href="MANMIN_LICENSE_DASHBOARD.html"><b>데스크탑용 대시보드(MANMIN_LICENSE_DASHBOARD.html)</b></a>를 사용하십시오.
+    </div>
+  </details>
+  <div class="note" style="margin-top:10px">
+    <b>갱신 관리</b> — CVS 2027-07-31, VMP 2027-08-31 만료. 갱신 준비는 CVS 기준으로 진행 권장.
+  </div>
+</section>
+
+<footer>
+  MANMIN LICENSE DASHBOARD — MOBILE<br/>
+  ㈜대성건축사사무소 DAESUNG ARCHITECTS &amp; ENGINEERS<br/>
+  기준일 2026-07-27
+</footer>
+
+</main>
+</body>
+</html>

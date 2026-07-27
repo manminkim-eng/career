@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#1d4ed8"/>
+<meta name="description" content="MANMIN LICENSE DASHBOARD — 건축사 김만민 보유 자격 현황"/>
+<title>MANMIN LICENSE DASHBOARD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Noto+Sans+Mono:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f1f5f9; --card:#f8fafc; --bd:#e2e8f0; --line:#d1d5db;
+  --t1:#0f172a; --t2:#374151; --t3:#6b7280; --t4:#94a3b8;
+  --navy:#0f172a; --navy2:#1e3a5f; --accent:#1d4ed8;
+  --c-arch:#1d4ed8; --c-arch-bg:#eff6ff;
+  --c-mech:#0f766e; --c-mech-bg:#f0fdfa;
+  --c-safe:#b91c1c; --c-safe-bg:#fef2f2;
+  --c-civil:#15803d; --c-civil-bg:#f0fdf4;
+  --c-intl:#c2410c; --c-intl-bg:#fff7ed;
+  --r:10px; --shadow:0 1px 3px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t1);
+  font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:14px;line-height:1.6;overflow-x:hidden}
+.mono{font-family:'Noto Sans Mono',monospace}
+.orb{font-family:'Orbitron',sans-serif;letter-spacing:.06em}
+
+/* ===== 헤더 ===== */
+header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--accent) 100%);
+  color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 0 20px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.hd-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hd-title{font-size:clamp(15px,3.9vw,28px);font-weight:900;margin:0;letter-spacing:.03em;line-height:1.2}
+.hd-sub{font-size:clamp(11px,2.8vw,13px);color:#bfdbfe;margin-top:5px;font-weight:500}
+.hd-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;padding:7px 15px;font-size:11px;font-weight:700;white-space:nowrap;
+  backdrop-filter:blur(6px)}
+.hd-right{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== KPI ===== */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.kpi-item{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);
+  border-radius:12px;padding:13px 14px;backdrop-filter:blur(6px)}
+.kpi-lb{font-size:10.5px;color:#cbd5e1;font-weight:600;letter-spacing:.02em}
+.kpi-vl{font-size:clamp(21px,5.4vw,28px);font-weight:900;line-height:1.15;margin-top:3px}
+.kpi-vl small{font-size:12px;font-weight:600;color:#bfdbfe;margin-left:3px}
+
+/* ===== 메인 ===== */
+main{max-width:1320px;margin:0 auto;padding:22px 24px 60px}
+.sec{margin-bottom:30px}
+.sec-hd{display:flex;align-items:center;gap:9px;margin-bottom:13px;flex-wrap:wrap}
+.sec-hd h2{font-size:clamp(15px,3.6vw,18px);font-weight:800;margin:0;letter-spacing:-.01em}
+.sec-hd .bar{width:4px;height:19px;background:var(--accent);border-radius:2px;flex:0 0 auto}
+.sec-hd .cnt{font-size:11px;color:var(--t3);font-weight:700;background:#e2e8f0;
+  border-radius:999px;padding:3px 10px}
+
+/* ===== 툴바 ===== */
+.toolbar{position:sticky;top:0;z-index:30;background:rgba(241,245,249,.94);
+  backdrop-filter:blur(10px);padding:11px 0 10px;margin:0 0 14px;border-bottom:1px solid var(--bd)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:38px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--t2);font-size:12.5px;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:.16s;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .n{font-size:10.5px;opacity:.72;font-weight:600}
+.tools2{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.search{flex:1 1 190px;min-width:0;position:relative}
+.search input{width:100%;min-height:40px;padding:9px 13px 9px 34px;border:1px solid var(--line);
+  border-radius:9px;font-size:14px;font-family:inherit;background:#fff;color:var(--t1)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.42}
+.btn{min-height:40px;padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  color:var(--t2);font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:.16s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ===== 자격 카드 ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px}
+.lic{background:#fff;border:1px solid var(--bd);border-left:4px solid var(--accent);
+  border-radius:var(--r);padding:15px 16px;box-shadow:var(--shadow);transition:.18s;position:relative}
+.lic:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,23,42,.11)}
+.lic-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lic-nm{font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.lic-fld{font-size:10px;font-weight:800;padding:4px 9px;border-radius:6px;white-space:nowrap;flex:0 0 auto}
+.lic-meta{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:11px;
+  padding-top:11px;border-top:1px dashed var(--bd)}
+.lic-meta dt{font-size:11px;color:var(--t3);font-weight:600}
+.lic-meta dd{margin:0;font-size:12.5px;font-weight:600;color:var(--t2);
+  font-family:'Noto Sans Mono',monospace;word-break:break-all;text-align:right}
+.lic-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.lic-yrs{font-size:10.5px;color:var(--t4);font-weight:600}
+.tag{font-size:10px;font-weight:800;padding:3px 8px;border-radius:5px;background:#f1f5f9;color:var(--t3)}
+.tag.top{background:#fef3c7;color:#92400e}
+.tag.exp{background:#f1f5f9;color:#64748b}
+.tag.ok{background:#dcfce7;color:#15803d}
+.lic.expired{background:#fcfcfd;opacity:.88}
+.memo{font-size:10.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;
+  border-radius:6px;padding:6px 8px;margin-top:9px;line-height:1.5;word-break:keep-all}
+.masked{filter:blur(4.5px);user-select:none}
+
+/* ===== 타임라인 ===== */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--accent),#cbd5e1)}
+.tl-it{position:relative;padding:0 0 15px}
+.tl-it::before{content:'';position:absolute;left:-24px;top:5px;width:11px;height:11px;
+  border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.tl-yr{font-size:12px;font-weight:900;color:var(--accent);font-family:'Noto Sans Mono',monospace}
+.tl-bd{font-size:13px;font-weight:600;color:var(--t2);margin-top:1px;word-break:keep-all}
+
+/* ===== 진행중 / 등급 ===== */
+.prog{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:15px 16px;
+  box-shadow:var(--shadow);border-left:4px solid #ca8a04}
+.prog+.prog{margin-top:10px}
+.prog-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.prog-nm{font-size:15px;font-weight:800}
+.prog-st{font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:6px;
+  background:#fef9c3;color:#854d0e;white-space:nowrap}
+.bar-w{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:11px}
+.bar-f{height:100%;background:linear-gradient(90deg,#ca8a04,#eab308);border-radius:99px}
+.prog-ds{font-size:11.5px;color:var(--t3);margin-top:8px;line-height:1.55;word-break:keep-all}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.gr-it{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:13px 14px;
+  text-align:center;box-shadow:var(--shadow)}
+.gr-fl{font-size:13px;font-weight:800;margin-bottom:5px}
+.gr-gd{font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px;
+  background:#eff6ff;color:#1d4ed8;display:inline-block}
+
+.note{font-size:11.5px;color:var(--t3);background:#fffbeb;border:1px solid #fde68a;
+  border-radius:9px;padding:11px 13px;line-height:1.6;word-break:keep-all}
+footer{border-top:1px solid var(--bd);padding:18px 0 calc(env(safe-area-inset-bottom) + 22px);
+  text-align:center;font-size:11px;color:var(--t4);line-height:1.7}
+.empty{text-align:center;padding:38px 16px;color:var(--t4);font-size:13px}
+
+/* ===== 반응형 ===== */
+@media (max-width:1024px){ .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))} }
+@media (max-width:640px){
+  .wrap,main{padding-left:14px;padding-right:14px}
+  header{padding-top:calc(env(safe-area-inset-top) + 16px);padding-bottom:16px}
+  .hd-right{width:100%}
+  .kpi{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:15px}
+  .kpi-item{padding:11px 12px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .lic{padding:13px 14px}
+  .lic-meta dd{font-size:12px}
+  .gr{grid-template-columns:repeat(2,1fr)}
+  .tools2 .btn{flex:1 1 auto;justify-content:center}
+}
+@media (max-width:420px){
+  .wrap,main{padding-left:10px;padding-right:10px}
+  .kpi{grid-template-columns:1fr}
+  .gr{grid-template-columns:1fr}
+  .lic-top{flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media (hover:none){ .lic:hover{transform:none;box-shadow:var(--shadow)} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+
+/* ===== 인쇄(A4) ===== */
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  header{background:#0f172a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+    padding:14px 0}
+  .toolbar,.no-print,footer .np{display:none!important}
+  main{padding:12px 0;max-width:none}
+  .grid{grid-template-columns:repeat(2,1fr);gap:7px}
+  .lic{break-inside:avoid;box-shadow:none;padding:9px 11px}
+  .lic:hover{transform:none}
+  .sec{margin-bottom:14px}
+  .masked{filter:none}
+  .kpi{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hd-top">
+      <div>
+        <h1 class="hd-title orb">MANMIN LICENSE DASHBOARD</h1>
+        <div class="hd-sub">건축사 김만민 · ㈜대성건축사사무소 이사 · 전북 익산</div>
+        <div class="hd-sub no-print" style="margin-top:6px"><a href="MANMIN_LICENSE_MOBILE.html" style="color:#fde68a;text-decoration:none;font-weight:600">📱 모바일용 보기 →</a></div>
+      </div>
+      <div class="hd-right">
+        <span class="hd-badge">건축사 제20072호</span>
+        <span class="hd-badge">CVS 202307010</span>
+        <span class="hd-badge">VMP2508-C864</span>
+      </div>
+    </div>
+    <div class="kpi" id="kpi"></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 보유 자격 -->
+  <section class="sec">
+    <div class="toolbar no-print">
+      <div class="chips" id="chips"></div>
+      <div class="tools2">
+        <div class="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="q" placeholder="종목·자격번호 검색" autocomplete="off"/>
+        </div>
+        <button class="btn" id="sortBtn" type="button">최신순</button>
+        <button class="btn" id="maskBtn" type="button">번호 가리기</button>
+        <button class="btn" id="printBtn" type="button">인쇄</button>
+      </div>
+    </div>
+
+    <div class="sec-hd">
+      <span class="bar"></span><h2>보유 자격 현황</h2>
+      <span class="cnt" id="cnt">0건</span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">검색 결과가 없습니다.</div>
+  </section>
+
+  <!-- 진행중 -->
+  <section class="sec">
+    <div class="sec-hd"><span class="bar" style="background:#ca8a04"></span><h2>진행 중 · 부분합격</h2></div>
+    <div class="prog">
+      <div class="prog-hd">
+        <span class="prog-nm">건축물에너지평가사</span>
+        <span class="prog-st">1차(필기) 합격 · 2차 미완료</span>
+      </div>
+      <div class="bar-w"><div class="bar-f" style="width:50%"></div></div>
+      <div class="prog-ds">2015년 1차 합격 후 2차시험 응시(2015-12-06, 잠신고). 관련자료: <b>10.에평사자</b>(과년도 2013~2018 필기·실기, 관련법령 2019), <b>03.시험계획</b>(에평사1차·2차 결과).</div>
+    </div>
+    <div class="prog">
+      <div class="prog-hd">
+        <span class="prog-nm">에너지관리기사</span>
+        <span class="prog-st">준비 중</span>
+      </div>
+      <div class="bar-w"><div class="bar-f" style="width:22%"></div></div>
+      <div class="prog-ds">출제기준 2024-01-01 ~ 2027-12-31 적용. 관련자료: <b>11.관리기사</b>(2006~2015 기출, 요점정리, 열교환기·보일러 자료).</div>
+    </div>
+  </section>
+
+  <!-- 기술등급 -->
+  <section class="sec">
+    <div class="sec-hd"><span class="bar" style="background:#0f766e"></span><h2>기술자 등급 (전 분야 특급)</h2></div>
+    <div class="gr" id="grades"></div>
+  </section>
+
+  <!-- 교육 이수 · 회원 -->
+  <section class="sec">
+    <div class="sec-hd"><span class="bar" style="background:#c2410c"></span><h2>교육 이수 · 회원</h2></div>
+    <div class="gr" id="extra"></div>
+  </section>
+
+  <!-- 타임라인 -->
+  <section class="sec">
+    <div class="sec-hd"><span class="bar" style="background:#15803d"></span><h2>취득 타임라인</h2></div>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section class="sec no-print">
+    <div class="note">
+      <b>데이터 기준 및 정정 내역</b><br/>
+      · 국가기술자격 9종은 <b>국가기술자격취득확인서(2025-05-23, 정부24 발급)</b>를 기준으로 확정. 기존 <span class="mono">민자격증.xls</span>의 오기 3건 정정 —
+        건축산업기사 합격일 2013-11-23 → <b>2012-11-23</b>, 공조냉동기계기사 0520314035F → <b>05203140305F</b>, 토목기사 98205140234O → <b>98205140234Q</b><br/>
+      · 종목명 정정: 건설기계기사 → <b>건설기계설비기사</b>, 건설기계산업기사 → <b>건설기계설비산업기사</b><br/>
+      · CVS·VMP는 2025년 갱신본 기준 <b>모두 유효</b>(CVS ~2027-07-31, VMP ~2027-08-31, 상호 연동). VMA(202211357)는 2024-11-30 종료된 이력 자격<br/>
+      · 건축사보·소방기술경력수첩은 자격증이 아닌 <b>경력수첩</b>, VMF-2·SKVM 회원증은 <b>교육이수·회원</b>으로 분류<br/>
+      · 출처: <span class="mono">국가기술자격취득확인서25.pdf</span>, <span class="mono">건축사자격증.pdf</span>, <span class="mono">CVS 02 자격증.JPG</span>, <span class="mono">VMP 02 자격증.JPG</span>, <span class="mono">VMA 자격증.pdf</span>, <span class="mono">30.VMF-02 03.01.pdf</span>, <span class="mono">SKVM회원증 22.09.pdf</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>MANMIN LICENSE DASHBOARD · ㈜대성건축사사무소 DAESUNG ARCHITECTS &amp; ENGINEERS</div>
+  <div class="np" style="margin-top:4px">최종 갱신 <span class="mono" id="upd"></span></div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+var FLD={
+  건축:{c:'--c-arch',bg:'--c-arch-bg',k:'arch'},
+  기계:{c:'--c-mech',bg:'--c-mech-bg',k:'mech'},
+  안전:{c:'--c-safe',bg:'--c-safe-bg',k:'safe'},
+  토목:{c:'--c-civil',bg:'--c-civil-bg',k:'civil'},
+  국제:{c:'--c-intl',bg:'--c-intl-bg',k:'intl'}
+};
+
+/* 출처: 국가기술자격취득확인서25.pdf(2025-05-23, 정부24) — 국가기술자격 9종의 등록번호·합격일자 기준
+   그 외: 건축사자격증.pdf, CVS 02 자격증.JPG, VMP 02 자격증.JPG, VMA 자격증.pdf, 민자격증.xls */
+var DATA=[
+ {nm:'건축사',                 dt:'2015-12-30', no:'제20072호',                fld:'건축', gd:'국가전문자격', top:true, org:'국토교통부'},
+ {nm:'건축산업기사',           dt:'2012-11-23', no:'12203140439R',             fld:'건축', gd:'산업기사',     org:'한국산업인력공단'},
+ {nm:'건축설비기사',           dt:'2003-12-08', no:'03204140822A',             fld:'기계', gd:'기사',         org:'한국산업인력공단'},
+ {nm:'공조냉동기계기사',       dt:'2005-11-07', no:'05203140305F',             fld:'기계', gd:'기사',         org:'한국산업인력공단'},
+ {nm:'일반기계기사',           dt:'1997-06-09', no:'97203140011O',             fld:'기계', gd:'기사',         org:'한국산업인력공단'},
+ {nm:'건설기계설비기사',       dt:'1997-08-04', no:'97204140044E',             fld:'기계', gd:'기사',         org:'한국산업인력공단'},
+ {nm:'건설기계설비산업기사',   dt:'1992-12-28', no:'92207140108T',             fld:'기계', gd:'산업기사',     org:'한국산업인력공단'},
+ {nm:'소방설비기사(기계분야)', dt:'1998-03-30', no:'98201130145J',             fld:'안전', gd:'기사',         org:'한국산업인력공단'},
+ {nm:'소방설비기사(전기분야)', dt:'2003-06-09', no:'03201141079C',             fld:'안전', gd:'기사',         org:'한국산업인력공단'},
+ {nm:'토목기사',               dt:'1998-10-12', no:'98205140234Q',             fld:'토목', gd:'기사',         org:'한국산업인력공단'},
+ {nm:'건축사보',               dt:'2004-11-04', no:'A2004-01485 (전북1038호)', fld:'토목', gd:'경력수첩',     org:'대한건축사협회'},
+ {nm:'소방기술경력수첩',       dt:'2007-09-13', no:'11-200709-0004',           fld:'안전', gd:'경력수첩',     org:'한국소방시설협회'},
+ {nm:'CVS',  dt:'2023-07-28', no:'202307010',   fld:'국제', gd:'국제인증', top:true,
+   org:'SAVE International® CB', sub:'Certified Value Specialist',
+   vTo:'2027-07-31', memo:'2025년 갱신본 기준 유효기간 2027-07-31 (최초 증서는 2025-07-31 만료). 증서에 발급일 미표기 — 인증번호(202307010) 및 VMP 최초 인증일(2023-07-28) 기준 표기'},
+ {nm:'VMP',  dt:'2025-08-31', no:'VMP2508-C864', fld:'국제', gd:'국내인증',
+   org:'(사)한국가치경영협회(SKVM)', sub:'가치혁신전문가 · Value Methodology Practitioner',
+   vFrom:'2025-09-01', vTo:'2027-08-31', memo:'CVS 유효기간과 연동. 최초 등록번호 VMP2307-C340(2023-07-28, ~2025-07-31)'},
+ {nm:'VMA',  dt:'2022-11-01', no:'202211357',    fld:'국제', gd:'국제인증', hist:true,
+   org:'SAVE Int\'l® Korea Branch', sub:'Value Methodology Associate',
+   vFrom:'2022-11-01', vTo:'2024-11-30', memo:'상위 등급 CVS·VMP 취득으로 대체된 이력 자격'}
+];
+
+/* 교육 이수 · 회원 (자격증 아님) */
+var EXTRA=[
+ {nm:'VMF-2 수료', ds:'Value Methodology Fundamentals 2 (32시간) · No.230101', dt:'2023-01-17 ~ 2023-01-20', org:'SAVE International® 승인과정'},
+ {nm:'SKVM 회원', ds:'회원번호 S22092001 · 24.04 회원증 별도 보유', dt:'2022-09-20 등록', org:'(사)한국가치경영협회'}
+];
+
+var GRADES=['건축','구조','기계설비','소방','토목'];
+
+var el=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(m){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};
+
+var st={fld:'ALL', q:'', desc:true, mask:false};
+
+/* ---- KPI ---- */
+function kpi(){
+  var dated=DATA.filter(function(d){return d.dt});
+  var first=dated.map(function(d){return d.dt}).sort()[0];
+  var yrs=new Date().getFullYear()-parseInt(first.slice(0,4),10);
+  var eng=DATA.filter(function(d){return d.gd==='기사'||d.gd==='산업기사'}).length;
+  var now=new Date();
+  var live=DATA.filter(function(d){return d.vTo && new Date(d.vTo)>=now})
+    .map(function(d){return Math.ceil((new Date(d.vTo)-now)/86400000)}).sort(function(a,b){return a-b});
+  var items=[
+    ['총 보유 자격', DATA.length, '종'],
+    ['국가기술자격', eng, '종'],
+    ['특급기술자 분야', GRADES.length, '개'],
+    ['자격 이력', yrs, '년'],
+    ['최근접 인증 만료', live.length?('D-'+live[0]):'—', '']
+  ];
+  el('kpi').innerHTML=items.map(function(i){
+    return '<div class="kpi-item"><div class="kpi-lb">'+i[0]+'</div>'+
+      '<div class="kpi-vl mono">'+i[1]+'<small>'+i[2]+'</small></div></div>'}).join('');
+}
+
+/* ---- 필터칩 ---- */
+function chips(){
+  var ks=['ALL'].concat(Object.keys(FLD));
+  el('chips').innerHTML=ks.map(function(k){
+    var n=k==='ALL'?DATA.length:DATA.filter(function(d){return d.fld===k}).length;
+    return '<button class="chip'+(st.fld===k?' on':'')+'" data-f="'+k+'" type="button">'+
+      (k==='ALL'?'전체':esc(k))+' <span class="n mono">'+n+'</span></button>'}).join('');
+  Array.prototype.forEach.call(el('chips').querySelectorAll('.chip'),function(b){
+    b.addEventListener('click',function(){st.fld=b.dataset.f;chips();render()})});
+}
+
+/* ---- 카드 ---- */
+function render(){
+  var q=st.q.trim().toLowerCase();
+  var list=DATA.filter(function(d){
+    if(st.fld!=='ALL'&&d.fld!==st.fld) return false;
+    if(!q) return true;
+    return (d.nm+' '+d.no+' '+(d.sub||'')+' '+d.gd).toLowerCase().indexOf(q)>-1;
+  }).sort(function(a,b){
+    if(!a.dt) return 1; if(!b.dt) return -1;
+    return st.desc ? b.dt.localeCompare(a.dt) : a.dt.localeCompare(b.dt);
+  });
+
+  el('cnt').textContent=list.length+'건';
+  el('empty').style.display=list.length?'none':'block';
+
+  var now=new Date();
+  el('grid').innerHTML=list.map(function(d){
+    var f=FLD[d.fld], cv='var('+f.c+')', bv='var('+f.bg+')';
+    var yrs=d.dt ? Math.floor((now-new Date(d.dt))/31557600000) : null;
+    var exp=d.vTo ? (new Date(d.vTo) < now) : false;
+    var dday=d.vTo && !exp ? Math.ceil((new Date(d.vTo)-now)/86400000) : null;
+    var bl = exp ? '#94a3b8' : cv;
+    return '<article class="lic'+(exp?' expired':'')+'" style="border-left-color:'+bl+'">'+
+      '<div class="lic-top"><div>'+
+        '<div class="lic-nm">'+esc(d.nm)+'</div>'+
+        (d.sub?'<div style="font-size:10.5px;color:var(--t4);font-weight:600;margin-top:2px">'+esc(d.sub)+'</div>':'')+
+      '</div>'+
+      '<span class="lic-fld" style="background:'+bv+';color:'+cv+'">'+esc(d.fld)+'</span></div>'+
+      '<dl class="lic-meta">'+
+        '<dt>'+(d.vTo?'발급':'취득일')+'</dt><dd>'+(d.dt||'미표기')+'</dd>'+
+        '<dt>자격번호</dt><dd class="'+(st.mask?'masked':'')+'">'+esc(d.no)+'</dd>'+
+        (d.vTo?'<dt>유효기간</dt><dd>'+(d.vFrom?d.vFrom+' ~ ':'~ ')+d.vTo+'</dd>':'')+
+        '<dt>발급기관</dt><dd style="font-family:inherit">'+esc(d.org)+'</dd>'+
+      '</dl>'+
+      (d.memo?'<div class="memo">'+esc(d.memo)+'</div>':'')+
+      '<div class="lic-foot">'+
+        '<span class="tag'+(d.top?' top':'')+'">'+esc(d.gd)+'</span>'+
+        (exp
+          ? '<span class="tag exp">'+(d.hist?'이력 · 상위자격 대체':'만료 · 갱신 필요')+'</span>'
+          : dday!==null
+            ? '<span class="tag ok">유효 · D-'+dday+'</span>'
+            : '<span class="lic-yrs mono">'+(yrs!==null?'취득 '+yrs+'년차':'일자 미확인')+'</span>')+
+      '</div></article>'}).join('');
+}
+
+/* ---- 등급 ---- */
+function grades(){
+  el('grades').innerHTML=GRADES.map(function(g){
+    return '<div class="gr-it"><div class="gr-fl">'+esc(g)+'</div>'+
+      '<span class="gr-gd">특급기술자</span></div>'}).join('');
+}
+
+/* ---- 교육·회원 ---- */
+function extra(){
+  el('extra').innerHTML=EXTRA.map(function(e){
+    return '<div class="gr-it" style="text-align:left">'+
+      '<div class="gr-fl">'+esc(e.nm)+'</div>'+
+      '<div style="font-size:11px;color:var(--t3);line-height:1.55;word-break:keep-all">'+esc(e.ds)+'</div>'+
+      '<div class="mono" style="font-size:10.5px;color:var(--t4);margin-top:5px">'+esc(e.dt)+'</div>'+
+      '<div style="font-size:10.5px;color:var(--t4)">'+esc(e.org)+'</div></div>'}).join('');
+}
+
+/* ---- 타임라인 ---- */
+function timeline(){
+  var by={};
+  DATA.filter(function(d){return d.dt}).forEach(function(d){
+    var y=d.dt.slice(0,4); (by[y]=by[y]||[]).push(d.nm)});
+  var yrs=Object.keys(by).sort(function(a,b){return b-a});
+  el('tl').innerHTML=yrs.map(function(y){
+    return '<div class="tl-it"><div class="tl-yr">'+y+'</div>'+
+      '<div class="tl-bd">'+by[y].map(esc).join(' · ')+'</div></div>'}).join('');
+}
+
+/* ---- 이벤트 ---- */
+el('q').addEventListener('input',function(e){st.q=e.target.value;render()});
+el('sortBtn').addEventListener('click',function(){
+  st.desc=!st.desc; this.textContent=st.desc?'최신순':'오래된순'; render()});
+el('maskBtn').addEventListener('click',function(){
+  st.mask=!st.mask; this.classList.toggle('on',st.mask);
+  this.textContent=st.mask?'번호 표시':'번호 가리기'; render()});
+el('printBtn').addEventListener('click',function(){window.print()});
+
+el('upd').textContent=new Date().toISOString().slice(0,10);
+kpi(); chips(); render(); grades(); extra(); timeline();
+})();
+</script>
+</body>
+</html>
