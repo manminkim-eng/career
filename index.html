@@ -22,20 +22,19 @@
 <meta name="twitter:title" content="김만민 건축사 · 경력 종합 대시보드">
 <meta name="twitter:description" content="설계·감리·안전진단·VE·협회실적·법정교육 통합관리 | 건축사 김만민">
 <meta name="twitter:image" content="https://manminkim-eng.github.io/career/og-card.jpg">
-
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1e2740">
+<meta name="theme-color" content="#16294d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="경력 대시보드">
 <style>
 :root{--navy:#16294d;--blue:#2a4b8d;--gold:#c8a94b;--copper:#cf9068;--copper-d:#b06f45;--ink:#1c2430;--mut:#6b7684;--line:#e4e8ef;--bg:#f5f7fb;
---c-설계:#2a6fd6;--c-감리:#12a19a;--c-안전진단:#e3663e;--c-VE:#7a5cc6;--c-CM:#d9a406;--c-유지관리:#5b8c5a;--c-기타:#9aa4b2;}
+--c-설계:#3a67c8;--c-감리:#12a19a;--c-안전진단:#e3663e;--c-VE:#7a5cc6;--c-CM:#d9a406;--c-유지관리:#5b8c5a;--c-기타:#9aa4b2;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Malgun Gothic','맑은 고딕',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:14px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
@@ -85,7 +84,7 @@ tr:hover td{background:#fafbfe}
 .searchbar input,.searchbar select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px}
 .searchbar input{flex:1;min-width:220px}
 .progress{background:#eef1f6;border-radius:8px;height:26px;overflow:hidden;position:relative}
-.progress>div{height:100%;background:linear-gradient(90deg,#12a19a,#2a6fd6);display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:700;font-size:12px}
+.progress>div{height:100%;background:linear-gradient(90deg,#12a19a,#3a67c8);display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:700;font-size:12px}
 .progress.warn>div{background:linear-gradient(90deg,#e3663e,#d9a406)}
 .assoc{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
 .assoc h4{font-size:14px;color:var(--navy);margin-bottom:4px}
@@ -165,6 +164,16 @@ footer{text-align:center;color:var(--mut);font-size:11.5px;padding:22px 0}
  header{background:var(--navy)!important}
 }
 </style>
+<!--MANMIN-DS--><style id="manmin-ds">/* MANMIN DS v1 2026-10-25 — manmin_ds.py */
+:root{--mm-navy:#16294d;--mm-navy-d:#1a2136;--mm-navy-m:#2b3452;--mm-navy-l:#33405f;
+--mm-copper:#cf9068;--mm-copper-l:#e3b597;--mm-copper-d:#9a5716;--mm-ink:#1c2430;--mm-mut:#6b7684;
+--mm-line:#e4e8ef;--mm-bg:#f5f7fb;--mm-soft:#eef2f9;--mm-link:#3a67c8}
+body{font-family:Pretendard,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',system-ui,sans-serif}
+::selection{background:#f3c9ab;color:#1c2430}
+#mm-hub{background:#16294d!important;border:1px solid #cf9068!important;font-family:Pretendard,'Malgun Gothic',sans-serif!important}
+header{background:repeating-linear-gradient(90deg,rgba(207,144,104,.06) 0 1px,transparent 1px 46px),repeating-linear-gradient(0deg,rgba(207,144,104,.05) 0 1px,transparent 1px 46px),linear-gradient(135deg,#1a2136,#2b3452 60%,#33405f)!important;color:#fff;box-shadow:inset 0 -3px 0 #cf9068,0 4px 14px rgba(22,41,77,.16)!important}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><!--/MANMIN-DS-->
 </head>
 <body>
 <header><div class="wrap">
@@ -201,7 +210,7 @@ footer{text-align:center;color:var(--mut);font-size:11.5px;padding:22px 0}
 <script src="data/career-data.js"></script>
 <script src="data/certs-data.js"></script>
 <script>
-const CAT_COLORS={설계:'#2a6fd6',감리:'#12a19a',안전진단:'#e3663e',VE:'#7a5cc6',CM:'#d9a406',유지관리:'#5b8c5a',기타:'#9aa4b2'};
+const CAT_COLORS={설계:'#3a67c8',감리:'#12a19a',안전진단:'#e3663e',VE:'#7a5cc6',CM:'#d9a406',유지관리:'#5b8c5a',기타:'#9aa4b2'};
 const won=n=>n==null?'':'₩'+Number(n).toLocaleString();
 const esc=s=>(s==null?'':String(s)).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
@@ -278,7 +287,7 @@ function renderOverview(D){
   <div class="card"><h2>자격·면허 대시보드 <span class="cnt">별도 상세뷰</span></h2>
    <p class="muted" style="margin:2px 0 12px">건축사(#20072)·CVS/VMP·전 분야 특급 자격을 카드형으로 정리한 라이센스 전용 대시보드입니다.</p>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-     <a href="MANMIN_LICENSE_DASHBOARD.html" target="_blank" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 55%,#1d4ed8 100%)">
+     <a href="MANMIN_LICENSE_DASHBOARD.html" target="_blank" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1a2136 0%,#2b3452 55%,#3a67c8 100%)">
        <span style="font-size:28px">🖥️</span><span style="display:flex;flex-direction:column;line-height:1.35"><b style="font-size:15px">데스크탑용</b><small style="opacity:.85;font-size:12px">검색·정렬·D-day 자동계산</small></span></a>
      <a href="MANMIN_LICENSE_MOBILE.html" target="_blank" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0f766e 0%,#15803d 100%)">
        <span style="font-size:28px">📱</span><span style="display:flex;flex-direction:column;line-height:1.35"><b style="font-size:15px">모바일용</b><small style="opacity:.85;font-size:12px">세로 스크롤 간편 보기</small></span></a>

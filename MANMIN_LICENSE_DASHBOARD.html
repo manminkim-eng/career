@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#1d4ed8"/>
+<meta name="theme-color" content="#3a67c8"/>
 <meta name="description" content="MANMIN LICENSE DASHBOARD — 건축사 김만민 보유 자격 현황"/>
 <title>MANMIN LICENSE DASHBOARD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -11,10 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Noto+Sans+Mono:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#f1f5f9; --card:#f8fafc; --bd:#e2e8f0; --line:#d1d5db;
-  --t1:#0f172a; --t2:#374151; --t3:#6b7280; --t4:#94a3b8;
-  --navy:#0f172a; --navy2:#1e3a5f; --accent:#1d4ed8;
-  --c-arch:#1d4ed8; --c-arch-bg:#eff6ff;
+  --bg:#f5f7fb; --card:#f8fafc; --bd:#e2e8f0; --line:#d1d5db;
+  --t1:#1a2136; --t2:#374151; --t3:#6b7280; --t4:#94a3b8;
+  --navy:#1a2136; --navy2:#2b3452; --accent:#3a67c8;
+  --c-arch:#3a67c8; --c-arch-bg:#eef2f9;
   --c-mech:#0f766e; --c-mech-bg:#f0fdfa;
   --c-safe:#b91c1c; --c-safe-bg:#fef2f2;
   --c-civil:#15803d; --c-civil-bg:#f0fdf4;
@@ -35,7 +35,7 @@ header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--a
 .wrap{max-width:1320px;margin:0 auto;padding:0 24px}
 .hd-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .hd-title{font-size:clamp(15px,3.9vw,28px);font-weight:900;margin:0;letter-spacing:.03em;line-height:1.2}
-.hd-sub{font-size:clamp(11px,2.8vw,13px);color:#bfdbfe;margin-top:5px;font-weight:500}
+.hd-sub{font-size:clamp(11px,2.8vw,13px);color:#d6deee;margin-top:5px;font-weight:500}
 .hd-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
   border-radius:999px;padding:7px 15px;font-size:11px;font-weight:700;white-space:nowrap;
   backdrop-filter:blur(6px)}
@@ -47,7 +47,7 @@ header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--a
   border-radius:12px;padding:13px 14px;backdrop-filter:blur(6px)}
 .kpi-lb{font-size:10.5px;color:#cbd5e1;font-weight:600;letter-spacing:.02em}
 .kpi-vl{font-size:clamp(21px,5.4vw,28px);font-weight:900;line-height:1.15;margin-top:3px}
-.kpi-vl small{font-size:12px;font-weight:600;color:#bfdbfe;margin-left:3px}
+.kpi-vl small{font-size:12px;font-weight:600;color:#d6deee;margin-left:3px}
 
 /* ===== 메인 ===== */
 main{max-width:1320px;margin:0 auto;padding:22px 24px 60px}
@@ -97,12 +97,12 @@ main{max-width:1320px;margin:0 auto;padding:22px 24px 60px}
   font-family:'Noto Sans Mono',monospace;word-break:break-all;text-align:right}
 .lic-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
 .lic-yrs{font-size:10.5px;color:var(--t4);font-weight:600}
-.tag{font-size:10px;font-weight:800;padding:3px 8px;border-radius:5px;background:#f1f5f9;color:var(--t3)}
-.tag.top{background:#fef3c7;color:#92400e}
-.tag.exp{background:#f1f5f9;color:#64748b}
+.tag{font-size:10px;font-weight:800;padding:3px 8px;border-radius:5px;background:#f5f7fb;color:var(--t3)}
+.tag.top{background:#fef3c7;color:#9a5716}
+.tag.exp{background:#f5f7fb;color:#6b7684}
 .tag.ok{background:#dcfce7;color:#15803d}
 .lic.expired{background:#fcfcfd;opacity:.88}
-.memo{font-size:10.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;
+.memo{font-size:10.5px;color:#9a5716;background:#fbf3ec;border:1px solid #f3c9ab;
   border-radius:6px;padding:6px 8px;margin-top:9px;line-height:1.5;word-break:keep-all}
 .masked{filter:blur(4.5px);user-select:none}
 
@@ -118,23 +118,23 @@ main{max-width:1320px;margin:0 auto;padding:22px 24px 60px}
 
 /* ===== 진행중 / 등급 ===== */
 .prog{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:15px 16px;
-  box-shadow:var(--shadow);border-left:4px solid #ca8a04}
+  box-shadow:var(--shadow);border-left:4px solid #cf9068}
 .prog+.prog{margin-top:10px}
 .prog-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .prog-nm{font-size:15px;font-weight:800}
 .prog-st{font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:6px;
   background:#fef9c3;color:#854d0e;white-space:nowrap}
 .bar-w{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:11px}
-.bar-f{height:100%;background:linear-gradient(90deg,#ca8a04,#eab308);border-radius:99px}
+.bar-f{height:100%;background:linear-gradient(90deg,#cf9068,#eab308);border-radius:99px}
 .prog-ds{font-size:11.5px;color:var(--t3);margin-top:8px;line-height:1.55;word-break:keep-all}
 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
 .gr-it{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:13px 14px;
   text-align:center;box-shadow:var(--shadow)}
 .gr-fl{font-size:13px;font-weight:800;margin-bottom:5px}
 .gr-gd{font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px;
-  background:#eff6ff;color:#1d4ed8;display:inline-block}
+  background:#eef2f9;color:#3a67c8;display:inline-block}
 
-.note{font-size:11.5px;color:var(--t3);background:#fffbeb;border:1px solid #fde68a;
+.note{font-size:11.5px;color:var(--t3);background:#fbf3ec;border:1px solid #f3c9ab;
   border-radius:9px;padding:11px 13px;line-height:1.6;word-break:keep-all}
 footer{border-top:1px solid var(--bd);padding:18px 0 calc(env(safe-area-inset-bottom) + 22px);
   text-align:center;font-size:11px;color:var(--t4);line-height:1.7}
@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--bd);padding:18px 0 calc(env(safe-area-inset-bo
 @page{size:A4 portrait;margin:12mm}
 @media print{
   body{background:#fff;font-size:10.5pt}
-  header{background:#0f172a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  header{background:#1a2136!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
     padding:14px 0}
   .toolbar,.no-print,footer .np{display:none!important}
   main{padding:12px 0;max-width:none}
@@ -179,6 +179,17 @@ footer{border-top:1px solid var(--bd);padding:18px 0 calc(env(safe-area-inset-bo
   .kpi{grid-template-columns:repeat(4,1fr)}
 }
 </style>
+<!--MANMIN-DS--><style id="manmin-ds">/* MANMIN DS v1 2026-10-25 — manmin_ds.py */
+:root{--mm-navy:#16294d;--mm-navy-d:#1a2136;--mm-navy-m:#2b3452;--mm-navy-l:#33405f;
+--mm-copper:#cf9068;--mm-copper-l:#e3b597;--mm-copper-d:#9a5716;--mm-ink:#1c2430;--mm-mut:#6b7684;
+--mm-line:#e4e8ef;--mm-bg:#f5f7fb;--mm-soft:#eef2f9;--mm-link:#3a67c8}
+body{font-family:Pretendard,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',system-ui,sans-serif}
+::selection{background:#f3c9ab;color:#1c2430}
+#mm-hub{background:#16294d!important;border:1px solid #cf9068!important;font-family:Pretendard,'Malgun Gothic',sans-serif!important}
+header{background:repeating-linear-gradient(90deg,rgba(207,144,104,.06) 0 1px,transparent 1px 46px),repeating-linear-gradient(0deg,rgba(207,144,104,.05) 0 1px,transparent 1px 46px),linear-gradient(135deg,#1a2136,#2b3452 60%,#33405f)!important;color:#fff;box-shadow:inset 0 -3px 0 #cf9068,0 4px 14px rgba(22,41,77,.16)!important}
+.hd-sub{color:#e3e7f0!important}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><!--/MANMIN-DS-->
 </head>
 <body>
 
@@ -188,7 +199,7 @@ footer{border-top:1px solid var(--bd);padding:18px 0 calc(env(safe-area-inset-bo
       <div>
         <h1 class="hd-title orb">MANMIN LICENSE DASHBOARD</h1>
         <div class="hd-sub">건축사 김만민 · ㈜대성건축사사무소 이사 · 전북 익산</div>
-        <div class="hd-sub no-print" style="margin-top:6px"><a href="MANMIN_LICENSE_MOBILE.html" style="color:#fde68a;text-decoration:none;font-weight:600">📱 모바일용 보기 →</a></div>
+        <div class="hd-sub no-print" style="margin-top:6px"><a href="MANMIN_LICENSE_MOBILE.html" style="color:#f3c9ab;text-decoration:none;font-weight:600">📱 모바일용 보기 →</a></div>
       </div>
       <div class="hd-right">
         <span class="hd-badge">건축사 제20072호</span>
@@ -228,7 +239,7 @@ footer{border-top:1px solid var(--bd);padding:18px 0 calc(env(safe-area-inset-bo
 
   <!-- 진행중 -->
   <section class="sec">
-    <div class="sec-hd"><span class="bar" style="background:#ca8a04"></span><h2>진행 중 · 부분합격</h2></div>
+    <div class="sec-hd"><span class="bar" style="background:#cf9068"></span><h2>진행 중 · 부분합격</h2></div>
     <div class="prog">
       <div class="prog-hd">
         <span class="prog-nm">건축물에너지평가사</span>
