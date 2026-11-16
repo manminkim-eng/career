@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-01 15:27",
+ "generated": "2026-11-01 16:26",
  "ocr": false,
  "categories": {
   "경력": [
@@ -537,7 +537,7 @@
  },
  "quarterly": {
   "quarter": "2026-Q3",
-  "file": "../reports/2026-Q3/경력종합관리보고서_2026Q3.html",
+  "file": "../09.분기보고/2026-Q3/경력종합관리보고서_2026Q3.html",
   "name": "경력종합관리보고서_2026Q3.html"
  },
  "config": {
