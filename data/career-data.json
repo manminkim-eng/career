@@ -1,13 +1,13 @@
 {
  "meta": {
-  "generated": "2026-11-16 18:38",
-  "source": "만민경력DATE(2026년)-VER.39.xlsx",
+  "generated": "2026-12-23 16:15",
+  "source": "만민경력DATE(2026년)-VER.40.xlsx",
   "person": "김만민 (KIM MAN MIN)",
-  "record_count": 1253,
+  "record_count": 1288,
   "public": true
  },
  "summary": {
-  "total_records": 1253,
+  "total_records": 1288,
   "by_category": {
    "감리": 7,
    "CM": 15,
@@ -15,11 +15,11 @@
    "설계": 194,
    "유지관리": 1,
    "VE": 39,
-   "안전진단": 974
+   "안전진단": 1009
   },
   "design_count": 58,
   "supervision_count": 21,
-  "safety_count": 969,
+  "safety_count": 1004,
   "ve_count": 39,
   "years": [
    "1993",
@@ -98,7 +98,7 @@
   },
   "2026": {
    "CM": 1,
-   "안전진단": 42
+   "안전진단": 77
   },
   "1993": {
    "기타": 1

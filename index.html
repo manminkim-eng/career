@@ -282,7 +282,7 @@ function renderOverview(D){
      <tr><td>건설사업관리</td><td>건축 특급 · 기계 특급</td></tr>
      <tr><td>엔지니어링</td><td>설비 특급 · 건설(구조) 고급</td></tr>
      <tr><td>소방기술자</td><td>기계 특급 · 전기 특급</td></tr>
-     <tr><td>VE</td><td>국제공인 CVS · VMP</td></tr></table></div>
+     <tr><td>VE</td><td>국제공인 CVS · VMP</td></tr>${(((window.CERTS_DATA||{}).config||{}).포상||[]).map(a=>`<tr><td>포상</td><td>${esc(a.수여기관)} ${esc(a.종류)} · ${esc(a.일자)} · ${esc(a.공적)}</td></tr>`).join('')}</table></div>
   </div>
   <div class="card"><h2>자격·면허 대시보드 <span class="cnt">별도 상세뷰</span></h2>
    <p class="muted" style="margin:2px 0 12px">건축사(#20072)·CVS/VMP·전 분야 특급 자격을 카드형으로 정리한 라이센스 전용 대시보드입니다.</p>
@@ -347,7 +347,7 @@ function renderAssocEdu(D){
 
 
 // ── 경력관리(02.경력증명 원본 기반) ──
-const CAT_ICON={경력:'📄',자격:'🎖',교육:'🎓',학력:'🏫'};
+const CAT_ICON={경력:'📄',자격:'🎖',교육:'🎓',포상:'🏅',학력:'🏫'};
 function jstr(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");}
 function certRow(it){
  const oc=it.ocr_text?`<details style="margin-top:6px"><summary class="muted" style="cursor:pointer">OCR 본문 보기</summary><pre style="white-space:pre-wrap;font-size:11.5px;background:#f7f9fc;border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:6px">${esc(it.ocr_text)}</pre></details>`:'';
@@ -373,7 +373,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer();});
 function renderCareerMgmt(C){
  const p=el('p-경력관리');
  if(!C||!C.categories){p.innerHTML='<div class="card"><h2>경력관리</h2><p class="muted">certs-data.js 가 없습니다. <b>python build_certs.py</b> 실행 후 다시 여세요.</p></div>';return;}
- const order=['경력','자격','교육','학력'];
+ const order=['경력','자격','교육','포상','학력'];
  const cats=order.filter(k=>C.categories[k]&&C.categories[k].length);
  const nav=`<div class="subnav">${cats.map((k,i)=>`<button class="${i==0?'on':''}" data-s="${k}">${CAT_ICON[k]} ${k} (${C.categories[k].length})</button>`).join('')}</div>`;
  const secs=cats.map((k,i)=>{
