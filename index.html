@@ -137,7 +137,11 @@ tr:hover td{background:#fafbfe}
 }
 
 footer{text-align:center;color:var(--mut);font-size:11.5px;padding:22px 0}
-@media(max-width:820px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.grid2>*{min-width:0}}
+.linkgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bar-row .bar-fill{min-width:30px}
+.awbtn{padding:4px 10px;font-size:12px;border-radius:6px;margin:4px 0 0;white-space:nowrap}
+@media(max-width:760px){.card table.wraptbl{display:table;white-space:normal}.wraptbl td:first-child,.wraptbl th:first-child{white-space:nowrap}.linkgrid{grid-template-columns:minmax(0,1fr)}}
 
 </style>
 <style id="print-fix">
@@ -276,17 +280,17 @@ function renderOverview(D){
    <div class="card"><h2>영역별 경력 분포 <span class="cnt">총 ${s.total_records}건</span></h2>${bars}
      <p class="muted" style="margin-top:10px">※ 마스터 로그 담당업무 기준 자동분류. 설계실적/감리실적 집계표는 각 탭 참조.</p></div>
    <div class="card"><h2>자격·등급 요약</h2>
-     <table><tr><th>구분</th><th>등급/현황</th></tr>
+     <table class="wraptbl"><tr><th>구분</th><th>등급/현황</th></tr>
      <tr><td>건축사</td><td>자격 #20072 · 등록 13753 · 3차주기(~2031-02-22)</td></tr>
      <tr><td>건설기술인</td><td>건축 특급 · 기계 특급 · 토목/안전 초급</td></tr>
      <tr><td>건설사업관리</td><td>건축 특급 · 기계 특급</td></tr>
      <tr><td>엔지니어링</td><td>설비 특급 · 건설(구조) 고급</td></tr>
      <tr><td>소방기술자</td><td>기계 특급 · 전기 특급</td></tr>
-     <tr><td>VE</td><td>국제공인 CVS · VMP</td></tr>${(((window.CERTS_DATA||{}).config||{}).포상||[]).map(a=>`<tr><td>포상</td><td>${esc(a.수여기관)} ${esc(a.종류)} · ${esc(a.일자)} · ${esc(a.공적)}</td></tr>`).join('')}</table></div>
+     <tr><td>VE</td><td>국제공인 CVS · VMP</td></tr>${(((window.CERTS_DATA||{}).config||{}).포상||[]).map(a=>`<tr><td>포상</td><td>${esc(a.수여기관)} ${esc(a.종류)} · ${esc(a.일자)} · ${esc(a.공적)}${a.공개이미지?` <button class="viewbtn awbtn" onclick="openViewer('${jstr(a.공개이미지)}','${jstr(a.수여기관+' '+a.종류)}')">상장 보기</button>`:''}</td></tr>`).join('')}</table></div>
   </div>
   <div class="card"><h2>자격·면허 대시보드 <span class="cnt">별도 상세뷰</span></h2>
    <p class="muted" style="margin:2px 0 12px">건축사(#20072)·CVS/VMP·전 분야 특급 자격을 카드형으로 정리한 라이센스 전용 대시보드입니다.</p>
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+   <div class="linkgrid">
      <a href="MANMIN_LICENSE_DASHBOARD.html" target="_blank" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1a2136 0%,#2b3452 55%,#3a67c8 100%)">
        <span style="font-size:28px">🖥️</span><span style="display:flex;flex-direction:column;line-height:1.35"><b style="font-size:15px">데스크탑용</b><small style="opacity:.85;font-size:12px">검색·정렬·D-day 자동계산</small></span></a>
      <a href="MANMIN_LICENSE_MOBILE.html" target="_blank" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0f766e 0%,#15803d 100%)">
@@ -362,9 +366,9 @@ function certRow(it){
 function openViewer(url,title){
  const v=document.getElementById('viewer');
  document.getElementById('vt').textContent=title||'';
- document.getElementById('vopen').href=url;
+ const vo=document.getElementById('vopen'); vo.href=url; vo.style.display=url.startsWith('data:')?'none':'';
  const body=document.getElementById('vbody');
- body.innerHTML = /\.(png|jpe?g|webp|gif)$/i.test(url)
+ body.innerHTML = /\.(png|jpe?g|webp|gif)$|^data:image\//i.test(url)
    ? `<img src="${url}">` : `<iframe src="${url}"></iframe>`;
  v.classList.add('on'); document.body.style.overflow='hidden';
 }
