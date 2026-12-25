@@ -180,7 +180,7 @@ span.pill.due{display:inline-block;border:0}
  /* 연속 흐름: 탭 강제 페이지나눔 제거, 행 단위만 분할 방지 */
  /* 챕터(패널) 제목을 페이지 상단에서 시작, 중간에 걸치면 다음 장으로 */
  .panel{break-before:page}
- #p-종합{break-before:auto}
+ #p-종합,.panel.pnote{break-before:auto} /* pnote = 공개본의 안내문만 있는 메뉴: 새 쪽에서 시작하지 않음 */
  .card>h2,.panel>.card>h2,h2,.assoc>h4{break-after:avoid}
  tr,.bar-row{break-inside:avoid}
  .mmh{position:static!important;background:none!important;color:#000!important;border-bottom:2px solid var(--ac)}.mmh-top{min-height:0;padding:0 0 8px}.mmh-eye,.mmh .sub{color:#333!important}.logo{display:none!important}.lp{display:block!important;height:52px;width:auto}
@@ -356,7 +356,7 @@ function renderAchieve(cat,rows,D){
 }
 
 function renderRecords(cat,rows){
- if(window._PUB){el('p-'+cat).innerHTML=`<div class="card"><h2>${cat} 수행경력 <span class="cnt">${(cat==='안전진단'?window._S.safety_count:window._S.ve_count)}건</span></h2><p class="muted">공개 요약본에서는 개별 상세가 비공개입니다. 건수·연도별 통계는 <b>종합</b> 탭을 참고하세요.</p></div>`;return;}
+ if(window._PUB){el('p-'+cat).classList.add('pnote');el('p-'+cat).innerHTML=`<div class="card"><h2>${cat} 수행경력 <span class="cnt">${(cat==='안전진단'?window._S.safety_count:window._S.ve_count)}건</span></h2><p class="muted">공개 요약본에서는 개별 상세가 비공개입니다. 건수·연도별 통계는 <b>종합</b> 탭을 참고하세요.</p></div>`;return;}
  const years=[...new Set(rows.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a);
  const opt=years.map(y=>`<option>${y}</option>`).join('');
  const body=rows.map(r=>`<tr data-y="${r.year}"><td class="num">${r.seq}</td><td>${esc(r.start)}~${esc(r.end)}</td>
