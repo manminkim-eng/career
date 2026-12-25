@@ -14,13 +14,13 @@
    "기타": 23,
    "설계": 194,
    "유지관리": 1,
-   "VE": 39,
+   "VE": 20,
    "안전진단": 1009
   },
   "design_count": 58,
   "supervision_count": 21,
   "safety_count": 1004,
-  "ve_count": 39,
+  "ve_count": 20,
   "years": [
    "1993",
    "1994",
