@@ -587,6 +587,8 @@ footer.mm-foot{position:relative;z-index:1;border-top:1px solid var(--grid);back
 .mm-foot p{font-size:12.5px;color:var(--sub);margin-top:12px}
 #mm-hub~footer.mm-foot{padding-bottom:58px}
 @media screen and (max-width:820px){.mm-foot .t{flex-direction:column}.mm-foot dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}}
+@media screen and (min-width:821px){footer.mm-foot{padding:12px 0}.mm-foot .wrap{display:grid;grid-template-columns:auto minmax(300px,1fr);gap:5px 32px;align-items:baseline}.mm-foot .t{grid-column:1/-1}.mm-foot dl{margin:0;gap:2px 22px}.mm-foot dl>div{display:flex;gap:6px;align-items:baseline}.mm-foot p{grid-column:2;margin:0;text-align:right;text-wrap:balance}}
+@media screen and (min-width:821px){#mm-hub~footer.mm-foot{padding-bottom:12px}#mm-hub~footer.mm-foot .wrap{padding-left:max(0px,132px - max(20px,(100vw - var(--mw))/2))}}
 @media print{footer.mm-foot{display:none!important}}
 </style>
 <footer class="mm-foot no-print"><div class="wrap">
