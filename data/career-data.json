@@ -1,7 +1,7 @@
 {
  "meta": {
-  "generated": "2026-12-23 16:15",
-  "source": "만민경력DATE(2026년)-VER.40.xlsx",
+  "generated": "2026-12-25 10:18",
+  "source": "만민경력DATE(2026년)-VER.41.xlsx",
   "person": "김만민 (KIM MAN MIN)",
   "record_count": 1288,
   "public": true
@@ -995,15 +995,15 @@
    "reg_no": "13753",
    "reg_date": "2026-02-23",
    "renew_date": "2031-02-22",
-   "ethics": 0,
+   "ethics": 1,
    "expert": 6,
    "selfdev": 2,
-   "total": 8,
+   "total": 9,
    "req_ethics": 5,
    "req_expert": 25,
    "req_selfdev": 10,
    "req_total": 40,
-   "remaining": 32
+   "remaining": 31
   },
   "2차": {
    "cycle": "2차",
