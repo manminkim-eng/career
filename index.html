@@ -27,87 +27,105 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#16294d">
+<meta name="theme-color" content="#0c1120">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="경력 대시보드">
+<meta name="apple-mobile-web-app-title" content="경력보드">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--navy:#16294d;--blue:#2a4b8d;--gold:#c8a94b;--copper:#cf9068;--copper-d:#b06f45;--ink:#1c2430;--mut:#6b7684;--line:#e4e8ef;--bg:#f5f7fb;
---c-설계:#3a67c8;--c-감리:#12a19a;--c-안전진단:#e3663e;--c-VE:#7a5cc6;--c-CM:#d9a406;--c-유지관리:#5b8c5a;--c-기타:#9aa4b2;}
+:root{--navy:#16294d;--navy2:#0c1120;--blue:#2a4b8d;--copper:#cf9068;--copper-d:#8a4d28;--copper-l:#f0c3a2;--gold:#cf9068;--ink:#1c2430;--mut:#566274;--line:#e2e8f0;--bg:#f5f7fb;--soft:#eef2f9;--mw:1440px;--sh:0 1px 6px rgba(12,17,32,.07);
+--c-설계:#3a67c8;--c-감리:#12a19a;--c-안전진단:#d9623a;--c-VE:#7a5cc6;--c-CM:#c98a00;--c-유지관리:#5b8c5a;--c-기타:#9aa4b2;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Malgun Gothic','맑은 고딕',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:14px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
-header{background:linear-gradient(135deg,#1a2136,#2b3452 60%,#33405f);color:#fff;padding:20px 0;position:relative;overflow:hidden}
-header::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(207,144,104,.06) 0 1px,transparent 1px 46px),repeating-linear-gradient(0deg,rgba(207,144,104,.05) 0 1px,transparent 1px 46px);pointer-events:none}
-header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;position:relative;z-index:1}
-.brand{display:flex;align-items:center;gap:16px}
-.logo{height:58px;width:auto}
-.logo-fb{display:none;width:70px;height:70px;border:1.5px solid var(--copper);border-radius:10px;align-items:center;justify-content:center;background:rgba(207,144,104,.08)}
-.brand .en{font-size:12.5px;letter-spacing:3.5px;font-weight:700;color:var(--copper)}
-.brand .en b{color:#fff;letter-spacing:2px}
-header h1{font-size:21px;font-weight:800;letter-spacing:-.5px;margin-top:2px}
-header h1 b{color:var(--copper)}
-header .sub{font-size:12px;opacity:.82;margin-top:4px}
-header .meta{font-size:11.5px;opacity:.8;text-align:right}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center;box-shadow:0 1px 3px rgba(20,40,80,.05)}
-.kpi .n{font-size:24px;font-weight:800;color:var(--navy)}
-.kpi .l{font-size:11.5px;color:var(--mut);margin-top:3px}
-.kpi .u{font-size:11px;color:var(--gold);font-weight:700}
-nav.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:16px}
-nav.tabs button{background:none;border:none;padding:10px 16px;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
-nav.tabs button.on{color:var(--navy);border-bottom-color:var(--gold)}
-.panel{display:none;animation:fade .25s}
-.panel.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(20,40,80,.04)}
-.card h2{font-size:16px;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.card h2 .cnt{font-size:12px;color:var(--mut);font-weight:600}
-h3.sec{font-size:13px;color:var(--blue);margin:14px 0 8px;font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:#f0f3f9;color:var(--navy);font-weight:700;position:sticky;top:0;font-size:11.5px}
+body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif!important;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:min(var(--mw),100% - 48px);margin:0 auto}
+/* 머리: 업무 대시보드 공통 틀(MM-THEME)과 같은 골격, 강조색만 코퍼 */
+.mmh{background:linear-gradient(135deg,#0c1120 0%,#16294d 52%,#7a4526 125%);color:#fff;position:sticky;top:calc(-1*var(--ht,0px));z-index:50;box-shadow:0 2px 16px rgba(12,17,32,.25)}
+.mmh-top{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0 14px}
+.mmh-eye{font-size:12px;font-weight:800;letter-spacing:.09em;color:var(--copper-l)}
+.mmh h1{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.3;margin-top:3px}
+.mmh .sub{font-size:13px;color:#d5deec;margin-top:4px}
+.mmh-r{display:flex;align-items:center;gap:16px;flex:none}
+.logo{height:52px;width:auto;display:block}
+.logo-fb{display:none}
+.mmh-r button{font:700 13px/1 inherit;font-family:inherit;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:11px 14px;cursor:pointer;white-space:nowrap}
+.mmh-r button:hover{background:rgba(255,255,255,.22)}
+nav.tabs{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;color:#cbd6e8;font:700 14px/1.5 inherit;font-family:inherit;padding:11px 16px 10px;white-space:nowrap;cursor:pointer}
+nav.tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav.tabs button.on{color:#fff;background:rgba(255,255,255,.14);border-color:var(--copper)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--copper);outline-offset:-3px}
+.mms{background:#0c1120;color:#c3cee0;font-size:13px}
+.mms .wrap{padding:9px 0;display:flex;flex-wrap:wrap;gap:4px 22px}
+.mms b{color:var(--copper-l);font-weight:700;font-variant-numeric:tabular-nums}
+/* 숫자 카드 */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-top:3px solid var(--copper);border-radius:12px;padding:13px 16px;box-shadow:var(--sh);min-width:0}
+.kpi .l{font-size:13px;color:var(--mut)}
+.kpi .n{font-size:27px;font-weight:800;color:var(--navy);line-height:1.3;letter-spacing:-.02em}
+.kpi .n .u{font-size:13px;font-weight:600;color:var(--mut);margin-left:3px;letter-spacing:0}
+.card .kpi{box-shadow:none}
+.card .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* 카드 */
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 16px 16px;margin-bottom:16px;box-shadow:var(--sh);min-width:0}
+.card>h2{background:linear-gradient(135deg,#16294d,#28446f);color:#fff;border-radius:11px 11px 0 0;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.01em;padding:9px 16px;margin:0 -16px 14px}
+.card>h2::before{content:"";display:inline-block;width:9px;height:9px;background:var(--copper);transform:rotate(45deg);border-radius:1px;margin:0 11px 1px 1px}
+.card>h2 .cnt{margin-left:6px;font-size:12.5px;color:#c9d5e8;font-weight:500}
+h3.sec{font-size:14px;color:var(--navy);margin:16px 0 8px;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-bottom:16px;align-items:stretch;grid-auto-flow:row dense}
+.g>.card{margin:0;grid-column:span 6}.g>.s12{grid-column:1/-1}.g>.s8{grid-column:span 8}.g>.s7{grid-column:span 7}.g>.s5{grid-column:span 5}.g>.s4{grid-column:span 4}
+.sect{font-size:17px;font-weight:800;color:var(--navy);margin:2px 0 12px}
+.sect .cnt{font-size:13px;color:var(--mut);font-weight:500;margin-left:6px}
+/* 표 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy);font-weight:700;position:sticky;top:0;font-size:12.5px;white-space:nowrap}
 tr:hover td{background:#fafbfe}
-.tbl-scroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px}
-.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:700;color:#fff}
-.num{text-align:right;font-variant-numeric:tabular-nums}
-.bar-row{display:flex;align-items:center;gap:8px;margin:5px 0}
-.bar-row .lab{width:76px;font-size:12px;font-weight:700}
-.bar-track{flex:1;background:#eef1f6;border-radius:6px;height:20px;overflow:hidden}
-.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:11px;font-weight:700}
-.yearbar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:#eef1f6}
-.yearbar span{height:100%}
-.ylegend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;margin:6px 0 14px}
-.ylegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tbl-scroll{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:700;color:#fff}
+/* 막대 */
+.bar-row{display:flex;align-items:center;gap:10px;margin:9px 0}
+.bar-row .lab{width:64px;font-size:13px;font-weight:600;flex:none}
+.bar-track{flex:1;display:flex;align-items:center;gap:7px;min-width:0}
+.bar-fill{height:16px;border-radius:0 4px 4px 0;min-width:3px;flex:none}
+.bar-track b{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ylegend{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12.5px;color:#3c4654;margin-bottom:4px}
+.ylegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#ych{position:relative}#ych svg{display:block;width:100%;height:auto;overflow:visible}
+#ych text{font-family:inherit;font-size:12px;fill:#566274;font-variant-numeric:tabular-nums}
+#ych text.v{fill:#1c2430;font-weight:700}
+#ytip{position:fixed;z-index:99;pointer-events:none;background:#0c1120;color:#fff;border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.6;white-space:pre-line;display:none}
+details.tv{margin-top:6px;font-size:13px}details.tv summary{cursor:pointer;color:var(--blue);font-weight:700;padding:4px 0}
+.due{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.due:last-of-type{border:0}.due b{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--navy)}.due small{display:block;color:var(--mut);font-size:12.5px}
 .searchbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.searchbar input,.searchbar select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.searchbar input,.searchbar select{padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:14px inherit;font-family:inherit;background:#fff;color:var(--ink)}
 .searchbar input{flex:1;min-width:220px}
-.progress{background:#eef1f6;border-radius:8px;height:26px;overflow:hidden;position:relative}
-.progress>div{height:100%;background:linear-gradient(90deg,#12a19a,#3a67c8);display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:700;font-size:12px}
-.progress.warn>div{background:linear-gradient(90deg,#e3663e,#d9a406)}
-.assoc{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
-.assoc h4{font-size:14px;color:var(--navy);margin-bottom:4px}
-.assoc .row{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:4px}
+.progress{background:#eef1f6;border-radius:6px;height:12px;overflow:hidden}
+.progress>div{height:100%;background:#12a19a;border-radius:0 4px 4px 0}
+.progress.warn>div{background:var(--copper)}
+.assoc{border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin-bottom:10px;min-width:0}
+.assoc h4{font-size:14.5px;color:var(--navy);margin-bottom:4px}
+.assoc .row{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:4px}
 .assoc a{color:var(--blue);text-decoration:none;font-weight:700}
-.assoc a:hover{text-decoration:underline}
-.pill{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:700}
-.pill.ok{background:#e5f4ea;color:#1c7a3e}.pill.due{background:#fdeee6;color:#c1521f}.pill.na{background:#eef1f6;color:#6b7684}
-.muted{color:var(--mut);font-size:12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.gridwrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
-.gridtbl{border-collapse:collapse;font-size:11px;min-width:100%;white-space:nowrap}
-.gridtbl td{border:1px solid #d5dbe6;padding:3px 6px;vertical-align:middle;text-align:center;max-width:220px;overflow:hidden;text-overflow:ellipsis}
-.gridtbl tr:first-child td{background:#16294d;color:#fff;font-weight:700;font-size:12px;text-align:left}
-.gridtbl tr:nth-child(2) td{background:#eef2f9;font-weight:700}
-.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.subnav button{background:#eef2f9;border:1px solid var(--line);border-radius:20px;padding:5px 13px;font-size:12.5px;font-weight:700;color:var(--blue);cursor:pointer}
-.subnav button.on{background:var(--navy);color:#fff}
+.alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}.alist .assoc{margin:0}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;font-weight:700;white-space:nowrap}
+.pill.ok{background:#dcf3f1;color:#0b625d}.pill.due1,.pill.due{background:#fdeae3;color:#a63c1a}.pill.na{background:#eef1f6;color:#4d596a}
+span.pill.due{display:inline-block;border:0}
+.nw{white-space:nowrap}
+.muted{color:var(--mut);font-size:12.5px}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.subnav button{background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:8px 14px;font:700 13px/1.4 inherit;font-family:inherit;color:#33415c;cursor:pointer}
+.subnav button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .subsec{display:none}.subsec.on{display:block}
-.chkitem{padding:8px 12px;border-left:3px solid var(--gold);background:#fbfaf4;border-radius:0 6px 6px 0;margin:6px 0;font-size:13px}
-
-.viewbtn{display:inline-block;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;margin-right:6px}
-.viewbtn.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.chkitem{padding:9px 13px;border-left:3px solid var(--copper);background:#fdf6f1;border-radius:0 8px 8px 0;margin:7px 0;font-size:13.5px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.viewbtn{display:inline-block;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:8px;padding:10px 14px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.viewbtn.alt{background:#fff;color:var(--navy);border-color:#cbd5e1}
+.awbtn{padding:5px 10px;font-size:12px;margin:4px 0 0;white-space:nowrap}
 #viewer{display:none;position:fixed;inset:0;z-index:1000;background:rgba(12,18,32,.94);flex-direction:column}
 #viewer.on{display:flex}
 #viewer .vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px}
@@ -116,33 +134,31 @@ tr:hover td{background:#fafbfe}
 #viewer .vbody{flex:1;min-height:0}
 #viewer iframe,#viewer img{width:100%;height:100%;border:0;background:#fff}
 #viewer img{object-fit:contain}
-@media(max-width:760px){
-  .wrap{padding:0 12px}
-  nav.tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:2px}
-  nav.tabs button{padding:11px 13px;white-space:nowrap;flex:0 0 auto;font-size:13.5px}
-  nav.tabs::-webkit-scrollbar{height:0}
-  .kpis{grid-template-columns:repeat(2,1fr)!important;gap:8px}
-  .kpi .n{font-size:20px}
-  .card{padding:14px}
-  .card table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
-  .bar-row .lab{width:auto!important;min-width:56px;font-size:11px}
-  .subnav{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
-  .subnav button{flex:0 0 auto;white-space:nowrap}
-  .logo{height:46px}
-  header .wrap{align-items:center}
-  header h1{font-size:17px}
-  header .brand .en{font-size:11px;letter-spacing:2px}
-  header .meta{font-size:10.5px}
-  .searchbar input{min-width:0;width:100%}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:14px 0 26px}
+@media screen and (max-width:1023px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.card .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g>.card,.g>.s8,.g>.s7,.g>.s5,.g>.s4{grid-column:1/-1}}
+@media screen and (max-width:760px){
+ .wrap{width:calc(100% - 24px)}
+ .mmh-top{padding:13px 0 10px;gap:10px}.mmh h1{font-size:20px}.mmh-eye{font-size:11px}.mmh .sub{font-size:12.5px;line-height:1.45}
+ .mmh-r{gap:0}.logo{height:40px}.mmh-r button{display:none}
+ nav.tabs{margin:0 -12px;padding:0 8px}nav.tabs button{padding:12px 13px 10px}
+ .mms{font-size:12.5px}.mms .wrap{gap:2px 14px;padding:8px 0}
+ .kpis{gap:8px;margin:12px 0}.kpi{padding:10px 11px}.kpi .n{font-size:21px}.kpi .l{font-size:12.5px}.kpi .n .u{font-size:12px}
+ .card{padding:0 13px 13px;margin-bottom:12px}.card>h2{margin:0 -13px 12px;padding:9px 13px}
+ .g{gap:12px;margin-bottom:12px}
+ .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px 12px;padding:0 12px}.subnav button{flex:none;padding:10px 13px}
+ .searchbar input{min-width:0;width:100%;font-size:16px}
+ .bar-row .lab{max-width:42%}
+ .due{grid-template-columns:84px minmax(0,1fr) auto;gap:4px 10px}body:not([data-tab="종합"]) #kpis{display:none}body:not([data-tab="종합"]) .panel{margin-top:12px}.bar-fill{max-width:calc(100% - 48px)}
+ .wraptbl td:first-child{white-space:nowrap}
+ /* 넓은 표는 휴대폰에서 한 건씩 카드로 */
+ table.rc,table.rc tbody{display:block}table.rc thead{display:none}
+ table.rc tr{display:flex;flex-wrap:wrap;gap:1px 14px;padding:10px 12px;border-bottom:1px solid var(--line)}
+ table.rc td{border:0;padding:0;font-size:12.5px;color:#3c4654;text-align:left;white-space:normal}
+ table.rc td:empty{display:none}
+ table.rc td::before{content:attr(data-l) " ";color:var(--mut)}
+ table.rc td.ttl{flex:1 0 100%;order:-1;font-size:14px;font-weight:700;color:var(--navy)}table.rc td.ttl::before{content:none}
+ .tbl-scroll{max-height:none}
 }
-
-footer{text-align:center;color:var(--mut);font-size:11.5px;padding:22px 0}
-@media(max-width:820px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.grid2>*{min-width:0}}
-.linkgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.bar-row .bar-fill{min-width:30px}
-.awbtn{padding:4px 10px;font-size:12px;border-radius:6px;margin:4px 0 0;white-space:nowrap}
-@media(max-width:760px){.card table.wraptbl{display:table;white-space:normal}.wraptbl td:first-child,.wraptbl th:first-child{white-space:nowrap}.linkgrid{grid-template-columns:minmax(0,1fr)}}
-
 </style>
 <style id="print-fix">
 @page{size:A4 portrait;margin:11mm 9mm}
@@ -165,7 +181,7 @@ footer{text-align:center;color:var(--mut);font-size:11.5px;padding:22px 0}
  #p-종합{break-before:auto}
  .card>h2,.panel>.card>h2,h2,.assoc>h4{break-after:avoid}
  tr,.bar-row{break-inside:avoid}
- header{background:var(--navy)!important}
+ .mmh{position:static!important}.mmh-r button,details.tv,#ytip{display:none!important}.kpis{grid-template-columns:repeat(6,1fr)!important;gap:6px!important}.kpi{padding:8px 9px!important}.kpi .n{font-size:17px!important;white-space:nowrap}.g>.card{break-inside:avoid}.g{display:block!important}.g>.card{margin-bottom:10px!important}
 }
 </style>
 <!--MANMIN-DS--><style id="manmin-ds">/* MANMIN DS v1 2026-10-25 — manmin_ds.py */
@@ -180,24 +196,20 @@ header{background:repeating-linear-gradient(90deg,rgba(207,144,104,.06) 0 1px,tr
 </style><!--/MANMIN-DS-->
 </head>
 <body>
-<header><div class="wrap">
-  <div class="brand">
-    <img class="logo" id="logoImg" src="assets/logo/logo.png" alt="ARCHITECT KIM MANMIN"
-         onerror="this.style.display='none';document.getElementById('logoFb').style.display='flex'">
-    <div class="logo-fb" id="logoFb"><svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#cf9068" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 55V23L32 9l19 14v32"/><path d="M22 55V31h20v24"/><line x1="9" y1="55" x2="55" y2="55"/><line x1="32" y1="9" x2="32" y2="31"/><line x1="13" y1="35" x2="51" y2="35"/></svg></div>
-    <div class="brand-txt">
-      <h1>경력 종합 대시보드</h1>
-      <div class="sub">설계 · 감리 · 안전진단 · VE · 협회실적 · 법정교육 통합관리 &nbsp;|&nbsp; ㈜대성건축사사무소</div>
-    </div>
+<div class="mmh" id="mmh"><div class="wrap">
+  <div class="mmh-top" id="mmhTop">
+    <div><div class="mmh-eye">CAREER DASHBOARD</div><h1>경력 종합 대시보드</h1>
+      <div class="sub">설계 · 감리 · 안전진단 · VE · 협회실적 · 법정교육 통합관리 | ㈜대성건축사사무소</div></div>
+    <div class="mmh-r"><button onclick="window.print()">인쇄 / PDF</button>
+    <img class="logo" id="logoImg" src="assets/logo/logo.png" alt="ARCHITECT KIM MANMIN" onerror="this.style.display='none'"></div>
   </div>
-  <div class="meta" id="meta">불러오는 중…</div>
-</div></header>
+  <nav class="tabs" id="tabs" aria-label="경력 대시보드 메뉴"></nav>
+</div></div>
+<div class="mms"><div class="wrap" id="meta">불러오는 중…</div></div>
 <div id="viewer"><div class="vbar"><span class="vt" id="vt"></span><a id="vopen" href="#" target="_blank">새 창 ↗</a><button onclick="closeViewer()">닫기 ✕</button></div><div class="vbody" id="vbody"></div></div>
 
 <div class="wrap">
   <div class="kpis" id="kpis"></div>
-  <nav class="tabs" id="tabs"></nav>
-
   <div class="panel on" id="p-종합"></div>
   <div class="panel" id="p-설계"></div>
   <div class="panel" id="p-감리"></div>
@@ -207,14 +219,12 @@ header{background:repeating-linear-gradient(90deg,rgba(207,144,104,.06) 0 1px,tr
   <div class="panel" id="p-분기점검"></div>
   <div class="panel" id="p-협회교육"></div>
   <div class="panel" id="p-검색"></div>
-
-  <footer>데이터 출처: 만민경력DATE 마스터 엑셀 · 분기(1·4·7·10월) 갱신 · 본 대시보드는 개인 관리용입니다.</footer>
 </div>
 
 <script src="data/career-data.js"></script>
 <script src="data/certs-data.js"></script>
 <script>
-const CAT_COLORS={설계:'#3a67c8',감리:'#12a19a',안전진단:'#e3663e',VE:'#7a5cc6',CM:'#d9a406',유지관리:'#5b8c5a',기타:'#9aa4b2'};
+const CAT_COLORS={설계:'#3a67c8',감리:'#12a19a',안전진단:'#d9623a',VE:'#7a5cc6',CM:'#c98a00',유지관리:'#5b8c5a',기타:'#9aa4b2'};
 const won=n=>n==null?'':'₩'+Number(n).toLocaleString();
 const esc=s=>(s==null?'':String(s)).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
@@ -242,73 +252,104 @@ function tag(cat){return `<span class="tag" style="background:${CAT_COLORS[cat]|
 function boot(D){
  window._PUB=!!D.meta.public; window._S=D.summary;
  // meta
- el('meta').innerHTML=`데이터: <b>${esc(D.meta.source)}</b><br>갱신 ${esc(D.meta.generated)} · 총 ${D.meta.record_count}건`+(D.meta.public?'<br><span style="color:#ffd77a">공개 요약본</span>':'');
+ el('meta').innerHTML=`<span>데이터 기준 <b>${esc(D.meta.generated)}</b></span><span>총 <b>${D.meta.record_count.toLocaleString()}</b>건</span><span>${esc(D.meta.source)}</span>`+(D.meta.public?'<span><b>공개 요약본</b></span>':'');
  // KPI
  const s=D.summary;
- const kpi=[['총 경력레코드',s.total_records,'건'],['설계 실적',s.design_count,'건'],['감리 실적',s.supervision_count,'건'],
+ const kpi=[['총 경력',s.total_records,'건'],['설계 실적',s.design_count,'건'],['감리 실적',s.supervision_count,'건'],
   ['안전진단',s.safety_count,'건'],['VE 수행',s.ve_count,'건'],['관리연도',s.years.length,'개년']];
- el('kpis').innerHTML=kpi.map(k=>`<div class="kpi"><div class="n">${k[1]}</div><div class="l">${k[0]} <span class="u">${k[2]}</span></div></div>`).join('');
+ el('kpis').innerHTML=kpi.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="n">${k[1].toLocaleString()}<span class="u">${k[2]}</span></div></div>`).join('');
  // tabs
  let TABS=[['종합','종합'],['경력관리','경력관리'],['분기점검','분기점검'],['설계','설계'],['감리','감리'],['안전진단','안전진단'],['VE','VE'],['협회교육','협회·교육'],['검색','통합검색']];
  if(D.meta.public){TABS=TABS.filter(t=>t[0]!=='검색');}
  el('tabs').innerHTML=TABS.map((t,i)=>`<button class="${i==0?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
  el('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));el('p-'+b.dataset.t).classList.add('on');};
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));el('p-'+b.dataset.t).classList.add('on');document.body.dataset.tab=b.dataset.t;b.scrollIntoView({block:'nearest',inline:'center'});const y=el('mmhTop').offsetHeight;if(scrollY>y)scrollTo(0,y);if(b.dataset.t==='종합')drawYears();};
 
+ document.body.dataset.tab="종합";
  renderOverview(D); renderAchieve('설계',D.design,D); renderAchieve('감리',D.supervision,D);
  renderRecords('안전진단',D.safety); renderRecords('VE',D.ve); renderCareerMgmt(window.CERTS_DATA); renderQuarterly(window.CERTS_DATA, D); renderAssocEdu(D); renderSearch(D);
+ document.querySelectorAll('#p-분기점검 .subsec').forEach(splitCard); rowCards(document);
+ const ht=()=>el('mmh').style.setProperty('--ht',el('mmhTop').offsetHeight+'px');ht();addEventListener('resize',ht);
 }
 
 function renderOverview(D){
- const s=D.summary, cats=s.by_category;
- const max=Math.max(...Object.values(cats));
+ const s=D.summary, cats=s.by_category, max=Math.max(...Object.values(cats));
  const bars=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,n])=>
-  `<div class="bar-row"><div class="lab">${c}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(8,n/max*100)}%;background:${CAT_COLORS[c]||'#9aa4b2'}">${n}</div></div></div>`).join('');
- // 연도별 스택
- const catKeys=Object.keys(CAT_COLORS);
- const years=s.years;
- const ymax=Math.max(...years.map(y=>Object.values(D.by_year[y]).reduce((a,b)=>a+b,0)));
- const yrows=years.slice().reverse().map(y=>{
-   const yd=D.by_year[y];const tot=Object.values(yd).reduce((a,b)=>a+b,0);
-   const segs=catKeys.filter(c=>yd[c]).map(c=>`<span title="${y} ${c} ${yd[c]}건" style="width:${yd[c]/ymax*100}%;background:${CAT_COLORS[c]}"></span>`).join('');
-   return `<div class="bar-row"><div class="lab" style="width:52px">${y}</div><div class="yearbar" style="flex:1">${segs}</div><div style="width:38px;text-align:right;font-weight:700">${tot}</div></div>`;
- }).join('');
- const legend=catKeys.map(c=>`<span><i style="background:${CAT_COLORS[c]}"></i>${c}</span>`).join('');
+  `<div class="bar-row"><div class="lab">${c}</div><div class="bar-track"><div class="bar-fill" style="width:${n/max*82}%;background:${CAT_COLORS[c]||'#9aa4b2'}"></div><b>${n.toLocaleString()}</b></div></div>`).join('');
+ const cfg=(window.CERTS_DATA||{}).config||{};
+ const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const dues=[...(cfg.법정교육||[]).map(l=>({t:l.구분,s:'최근 이수 '+l.최근이수,d:_due(l)})),
+  ...(cfg.위촉직||[]).map(w=>({t:w.직위,s:'임기 만료',d:_parseDate(w.임기만료)}))].filter(x=>x.d).sort((a,b)=>a.d-b.d).slice(0,7);
+ const dueRows=dues.map(x=>`<div class="due"><b>${ym(x.d)}</b><span>${esc(x.t)}<small>${esc(x.s)}</small></span>${_statusPill(x.d)}</div>`).join('');
+ const YK=[['안전진단'],['설계'],['CM'],['VE'],['감리'],['기타','유지관리']];
+ const y0=+s.years[0], y1=+s.years[s.years.length-1], Y=[];
+ for(let y=y0;y<=y1;y++){const o=D.by_year[y]||{};const v=YK.map(k=>k.reduce((a,c)=>a+(o[c]||0),0));Y.push({y,v,t:v.reduce((a,b)=>a+b,0)});}
+ window._Y=Y; window._YK=YK;
+ const legend=YK.map(k=>`<span><i style="background:${CAT_COLORS[k[0]]}"></i>${k.join('·')}</span>`).join('');
+ const yt=`<details class="tv"><summary>표로 보기</summary><div class="tbl-scroll" style="max-height:300px"><table><thead><tr><th>연도</th>${YK.map(k=>`<th class="num">${k.join('·')}</th>`).join('')}<th class="num">합계</th></tr></thead><tbody>${Y.filter(r=>r.t).reverse().map(r=>`<tr><td>${r.y}</td>${r.v.map(n=>`<td class="num">${n||''}</td>`).join('')}<td class="num"><b>${r.t}</b></td></tr>`).join('')}</tbody></table></div></details>`;
  el('p-종합').innerHTML=`
-  <div class="grid2">
-   <div class="card"><h2>영역별 경력 분포 <span class="cnt">총 ${s.total_records}건</span></h2>${bars}
+  <div class="g">
+   <div class="card s8"><h2>연도별 경력 추이 <span class="cnt">${y0}~${y1} · 단위 건</span></h2><div class="ylegend">${legend}</div><div id="ych"></div>${yt}</div>
+   <div class="card s4"><h2>영역별 경력 분포 <span class="cnt">총 ${s.total_records.toLocaleString()}건</span></h2>${bars}
      <p class="muted" style="margin-top:10px">※ 마스터 로그 담당업무 기준 자동분류. 설계실적/감리실적 집계표는 각 탭 참조.</p></div>
-   <div class="card"><h2>자격·등급 요약</h2>
+   <div class="card s7"><h2>자격·등급 요약</h2>
      <table class="wraptbl"><tr><th>구분</th><th>등급/현황</th></tr>
      <tr><td>건축사</td><td>자격 #20072 · 등록 13753 · 3차주기(~2031-02-22)</td></tr>
      <tr><td>건설기술인</td><td>건축 특급 · 기계 특급 · 토목/안전 초급</td></tr>
      <tr><td>건설사업관리</td><td>건축 특급 · 기계 특급</td></tr>
      <tr><td>엔지니어링</td><td>설비 특급 · 건설(구조) 고급</td></tr>
      <tr><td>소방기술자</td><td>기계 특급 · 전기 특급</td></tr>
-     <tr><td>VE</td><td>국제공인 CVS · VMP</td></tr>${(((window.CERTS_DATA||{}).config||{}).포상||[]).map(a=>`<tr><td>포상</td><td>${esc(a.수여기관)} ${esc(a.종류)} · ${esc(a.일자)} · ${esc(a.공적)}${a.공개이미지?` <button class="viewbtn awbtn" onclick="openViewer('${jstr(a.공개이미지)}','${jstr(a.수여기관+' '+a.종류)}')">상장 보기</button>`:''}</td></tr>`).join('')}</table></div>
+     <tr><td>VE</td><td>국제공인 CVS · VMP</td></tr>${(cfg.포상||[]).map(a=>`<tr><td>포상</td><td>${esc(a.수여기관)} ${esc(a.종류)} · ${esc(a.일자)} · ${esc(a.공적)}${a.공개이미지?` <button class="viewbtn awbtn" onclick="openViewer('${jstr(a.공개이미지)}','${jstr(a.수여기관+' '+a.종류)}')">상장 보기</button>`:''}</td></tr>`).join('')}</table>
+     <div class="btns"><a class="viewbtn" href="MANMIN_LICENSE_DASHBOARD.html" target="_blank">자격·면허 상세 (PC)</a><a class="viewbtn alt" href="MANMIN_LICENSE_MOBILE.html" target="_blank">자격·면허 상세 (휴대폰)</a></div></div>
+   <div class="card s5"><h2>다가오는 기한 <span class="cnt">가까운 순 ${dues.length}건</span></h2>${dueRows||'<p class="muted">-</p>'}</div>
   </div>
-  <div class="card"><h2>자격·면허 대시보드 <span class="cnt">별도 상세뷰</span></h2>
-   <p class="muted" style="margin:2px 0 12px">건축사(#20072)·CVS/VMP·전 분야 특급 자격을 카드형으로 정리한 라이센스 전용 대시보드입니다.</p>
-   <div class="linkgrid">
-     <a href="MANMIN_LICENSE_DASHBOARD.html" target="_blank" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1a2136 0%,#2b3452 55%,#3a67c8 100%)">
-       <span style="font-size:28px">🖥️</span><span style="display:flex;flex-direction:column;line-height:1.35"><b style="font-size:15px">데스크탑용</b><small style="opacity:.85;font-size:12px">검색·정렬·D-day 자동계산</small></span></a>
-     <a href="MANMIN_LICENSE_MOBILE.html" target="_blank" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0f766e 0%,#15803d 100%)">
-       <span style="font-size:28px">📱</span><span style="display:flex;flex-direction:column;line-height:1.35"><b style="font-size:15px">모바일용</b><small style="opacity:.85;font-size:12px">세로 스크롤 간편 보기</small></span></a>
-   </div></div>
-  <div class="card"><h2>연도별 경력 추이</h2><div class="ylegend">${legend}</div>${yrows}</div>`;
+`;
+ drawYears(); addEventListener('resize',()=>{clearTimeout(window._yr);window._yr=setTimeout(drawYears,120);});
 }
+// 연도별 쌓은 막대. 폭에 맞춰 다시 그린다.
+function drawYears(){
+ const box=el('ych'); if(!box||!box.clientWidth) return;
+ const W=box.clientWidth,H=W<600?210:290,L=30,B=22,T=20,Y=window._Y,mx=Math.max(...Y.map(r=>r.t)),top=Math.ceil(mx/50)*50;
+ const sw=(W-L)/Y.length,bw=Math.min(24,sw*.72),sy=v=>(H-B)-(H-B-T)*v/top; let g='';
+ for(let v=0;v<=top;v+=50) g+=`<line x1="${L}" x2="${W}" y1="${sy(v)}" y2="${sy(v)}" stroke="#e2e8f0"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end">${v}</text>`;
+ const mi=Y.findIndex(r=>r.t===mx);
+ Y.forEach((r,i)=>{const x=L+sw*i+(sw-bw)/2;let a=0;const ks=r.v.map((n,k)=>[n,k]).filter(z=>z[0]);
+  ks.forEach(([n,k],j)=>{const y1=sy(a),y2=sy(a+n);a+=n;const h=Math.max(1,y1-y2-(j<ks.length-1&&y1-y2>4?2:0)),y=y1-h,q=j===ks.length-1?Math.min(4,h,bw/2):0;
+   g+=`<path fill="${CAT_COLORS[window._YK[k][0]]}" d="M${x},${y+h}V${y+q}Q${x},${y} ${x+q},${y}H${x+bw-q}Q${x+bw},${y} ${x+bw},${y+q}V${y+h}Z"/>`;});
+  if(W<600?r.y%5===0:(r.y%2===0||W>1100&&sw>32)) g+=`<text x="${x+bw/2}" y="${H-5}" text-anchor="middle">${W<600?r.y:"'"+String(r.y).slice(2)}</text>`;
+  if(i===mi||i===Y.length-1&&W>=600) g+=`<text class="v" x="${x+bw/2}" y="${sy(r.t)-6}" text-anchor="middle">${r.t}</text>`;
+  g+=`<rect data-i="${i}" x="${L+sw*i}" y="${T}" width="${sw}" height="${H-B-T}" fill="transparent"/>`;});
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="연도별 경력 건수, 최고 ${Y[mi].y}년 ${mx}건">${g}</svg>`;
+ let tip=el('ytip'); if(!tip){tip=document.createElement('div');tip.id='ytip';document.body.append(tip);}
+ const show=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null){tip.style.display='none';return;}const r=Y[i];
+  tip.textContent=`${r.y}년 · ${r.t}건`+r.v.map((n,k)=>n?`\n${window._YK[k].join('·')} ${n}`:'').join('');tip.style.display='block';
+  tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14))+'px';tip.style.top=Math.max(6,e.clientY-tip.offsetHeight-12)+'px';};
+ box.onpointermove=box.onpointerdown=show; box.onpointerleave=()=>tip.style.display='none';
+}
+// 휴대폰에서 넓은 표(4열 이상)를 한 건씩 카드로 보이게 이름표를 단다
+function rowCards(root){root.querySelectorAll('table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);if(h.length<4||t.closest('details.tv'))return;t.classList.add('rc');[...t.querySelectorAll('thead th')].forEach((x,i)=>{const c=t.tBodies[0].rows[0];if(c&&c.cells[i]&&c.cells[i].classList.contains('num'))x.classList.add('num');});
+ let k=h.indexOf('용역명');if(k<0)k=0;for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>{c.dataset.l=h[i]||'';if(i===k)c.classList.add('ttl');});});}
+// 한 카드에 길게 이어지던 소제목들을 각각의 카드로 나눠 PC에서 나란히 놓는다
+function splitCard(sub){const c=sub.querySelector('.card');if(!c)return;const hs=[...c.querySelectorAll(':scope>h3.sec')];if(!hs.length||c.querySelector('.kpis'))return;
+ const g=document.createElement('div');g.className='g';const h2=c.querySelector('h2');const t=document.createElement('div');t.className='sect';t.innerHTML=h2.innerHTML;
+ const mk=(title,nodes)=>{const d=document.createElement('div');d.className='card';d.innerHTML='<h2>'+title+'</h2>';nodes.forEach(n=>d.append(n));if([...d.querySelectorAll('table')].some(x=>x.querySelectorAll('thead th').length>=5))d.classList.add('s12');g.append(d);};
+ let cur=[...c.childNodes].slice([...c.childNodes].indexOf(h2)+1),first=[],i=0;while(i<cur.length&&!(cur[i].matches&&cur[i].matches('h3.sec')))first.push(cur[i++]);
+ if(first.some(n=>n.nodeType===1))mk('현황',first);
+ while(i<cur.length){const title=cur[i++].innerHTML,n=[];while(i<cur.length&&!(cur[i].matches&&cur[i].matches('h3.sec')))n.push(cur[i++]);mk(title,n);}
+ const hf=[...g.children].filter(d=>!d.classList.contains('s12'));if(hf.length%2)hf[hf.length-1].classList.add('s12');
+ c.replaceWith(t,g);}
 
 function renderAchieve(cat,rows,D){
  const totAmt=rows.reduce((a,r)=>a+(r.amount||0),0);
  const totArea=rows.reduce((a,r)=>a+(r.area||0),0);
  const body=rows.map(r=>`<tr><td class="num">${r.no}</td><td>${esc(r.name)}</td><td>${esc(r.use)}</td>
-   <td>${esc(r.type)}</td><td class="num">${window._PUB?'—':won(r.amount)}</td><td class="num">${r.area?r.area.toLocaleString():''}</td>
+   <td>${esc(r.type)}</td>${window._PUB?'':`<td class="num">${won(r.amount)}</td>`}<td class="num">${r.area?r.area.toLocaleString():''}</td>
    <td>${esc(r.period)}</td></tr>`).join('');
  el('p-'+cat).innerHTML=`
   <div class="card"><h2>${cat} 실적집계 <span class="cnt">${rows.length}건 · ${window._PUB?'':'용역금액 합계 '+won(totAmt)+' · '}연면적 ${Math.round(totArea).toLocaleString()}㎡</span></h2>
    <div class="searchbar"><input type="text" placeholder="용역명·용도 검색" oninput="filt(this,'${cat}')"></div>
-   <div class="tbl-scroll"><table><thead><tr><th>NO</th><th>용역명</th><th>주용도</th><th>구분</th><th>용역금액</th><th>연면적㎡</th><th>기간</th></tr></thead>
+   <div class="tbl-scroll"><table><thead><tr><th>NO</th><th>용역명</th><th>주용도</th><th>구분</th>${window._PUB?'':'<th>용역금액</th>'}<th>연면적㎡</th><th>기간</th></tr></thead>
    <tbody id="tb-${cat}">${body}</tbody></table></div>
    <p class="muted" style="margin-top:8px">근거: 대한건축사협회 실적증명 · 02.경력증명 아카이브</p></div>`;
 }
@@ -333,20 +374,20 @@ function renderAssocEdu(D){
   const e=D.education[c];const pct=Math.min(100,Math.round(e.total/e.req_total*100));
   const done=e.remaining===0;
   return `<div class="assoc"><h4>건축사 실무교육 ${c} <span class="pill ${done?'ok':'due'}">${done?'이수완료':'진행 '+e.total+'/'+e.req_total+'h'}</span></h4>
-   <div class="muted">주기: ${esc(e.reg_date)} ~ ${esc(e.renew_date||'')}</div>
-   <div class="progress ${done?'':'warn'}" style="margin-top:6px"><div style="width:${Math.max(6,pct)}%">${e.total}/${e.req_total}h (${pct}%)</div></div>
+   <div class="muted">주기: ${esc(e.reg_date)} ~ ${esc(e.renew_date||'')} · <b>${e.total}/${e.req_total}h (${pct}%)</b></div>
+   <div class="progress ${done?'':'warn'}" style="margin:7px 0"><div style="width:${Math.max(3,pct)}%"></div></div>
    <div class="row"><span>윤리 ${e.ethics}/${e.req_ethics}</span><span>전문 ${e.expert}/${e.req_expert}</span><span>자기계발 ${e.selfdev}/${e.req_selfdev}</span></div></div>`;
  }).join('');
  const assocRows=ASSOC.map(a=>`<div class="assoc">
    <h4>${esc(a.name)} <span class="pill ${a.status[0]}">${esc(a.status[1])}</span></h4>
    <div>${esc(a.manage)}</div>
    <div class="row"><span>🗓 ${esc(a.cycle)}</span><span>📁 ${esc(a.ev)}</span><a href="${a.url}" target="_blank">협회 포털 ↗</a></div></div>`).join('');
- el('p-협회교육').innerHTML=`
-  <div class="card"><h2>법정 교육 이수현황 <span class="cnt">건축사 실무교육 40h/5년</span></h2>${eduCards}
+ el('p-협회교육').innerHTML=`<div class="g">
+  <div class="card s5"><h2>법정 교육 이수현황 <span class="cnt">건축사 실무교육 40h/5년</span></h2>${eduCards}
     <div class="assoc"><h4>기타 법정교육 <span class="pill ok">양호</span></h4>
      <div class="row"><span>건설기술인 계속교육(3년)</span><span>소방기술자 실무교육 2025-06</span><span>안전진단 보수교육 2025-07</span></div></div></div>
-  <div class="card"><h2>협회별 실적·자격 관리 <span class="cnt">${ASSOC.length}개 기관</span></h2>
-    <p class="muted" style="margin-bottom:10px">각 기관 근거자료는 <b>02.경력증명</b> 폴더 하위에 아카이브. 포털 링크로 직접 확인.</p>${assocRows}</div>`;
+  <div class="card s7"><h2>협회별 실적·자격 관리 <span class="cnt">${ASSOC.length}개 기관</span></h2>
+    <p class="muted" style="margin-bottom:10px">각 기관 근거자료는 <b>02.경력증명</b> 폴더 하위에 아카이브. 포털 링크로 직접 확인.</p><div class="alist">${assocRows}</div></div></div>`;
 }
 
 
@@ -384,7 +425,7 @@ function renderCareerMgmt(C){
    const items=C.categories[k];
    const searchBox=items.length>6?`<div class="searchbar"><input type="text" placeholder="${k} 문서 검색" oninput="filtCerts('${k}',this.value)"></div>`:'';
    return `<div class="subsec ${i==0?'on':''}" id="cm-${k}"><div class="card"><h2>${CAT_ICON[k]} ${k} <span class="cnt">${items.length}건 · 최신 원본</span></h2>
-     ${searchBox}<div id="cert-${k}">${items.map(certRow).join('')}</div></div></div>`;
+     ${searchBox}<div class="alist" id="cert-${k}">${items.map(certRow).join('')}</div></div></div>`;
  }).join('');
  const note=`<p class="muted" style="margin:2px 0 12px">데이터: 02.경력증명 폴더의 협회별 최신 증명서 자동선택 · 생성 ${esc(C.generated||'')} ${C.ocr?'· OCR 본문 포함':'· 원본 PDF 링크(‌OCR 미적용)'}</p>`;
  p.innerHTML=note+nav+secs;
@@ -396,6 +437,7 @@ function filtCerts(k,q){q=q.toLowerCase();document.querySelectorAll('#cert-'+k+'
 
 
 function _parseDate(s){ if(!s) return null; const m=String(s).match(/(\d{4})[-.](\d{1,2})(?:[-.](\d{1,2}))?/); if(!m) return null; return new Date(+m[1],(+m[2])-1,+(m[3]||1)); }
+function _due(l){return l.만료?_parseDate(l.만료):_addYears(_parseDate(l.최근이수),l.주기년||0);}
 function _addYears(d,y){ const n=new Date(d); n.setFullYear(n.getFullYear()+y); return n; }
 function _monthsBetween(a,b){ return (b.getFullYear()-a.getFullYear())*12 + (b.getMonth()-a.getMonth()); }
 function _statusPill(nextDue){ if(!nextDue) return '<span class="pill na">확인필요</span>'; const now=new Date(); const mo=_monthsBetween(now,nextDue); if(mo<0) return '<span class="pill due">기한초과</span>'; if(mo<=6) return `<span class="pill due">임박 ${mo}개월</span>`; return `<span class="pill ok">양호</span>`; }
@@ -420,18 +462,18 @@ function renderQuarterly(C, D){
    ['안전점검',(cfg.PQ&&cfg.PQ.안전점검?cfg.PQ.안전점검.건수:''),'수행']];
  let alerts='';
  if(e3){ const done=e3.remaining===0; alerts+=`<div class="chkitem">${done?'✅':'🟡'} 건축사 실무교육 3차 주기 ${e3.total}/${e3.req_total}h ${done?'이수완료':'— 이수 필요(윤리'+e3.ethics+'·전문'+e3.expert+'·자기계발'+e3.selfdev+')'}</div>`; }
- (cfg.법정교육||[]).forEach(l=>{ const nd=_addYears(_parseDate(l.최근이수),l.주기년||0); const mo=_monthsBetween(new Date(),nd); if(mo<=6) alerts+=`<div class="chkitem">🟡 ${esc(l.구분)} — 갱신 임박/초과 (기한 ${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,'0')})</div>`; });
+ (cfg.법정교육||[]).forEach(l=>{ const nd=_due(l); const mo=_monthsBetween(new Date(),nd); if(mo<=6) alerts+=`<div class="chkitem">🟡 ${esc(l.구분)} — 갱신 임박/초과 (기한 ${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,'0')})</div>`; });
  sec['종합']=`<div class="card"><h2>종합 요약 <span class="cnt">${esc(cfg.quarter||'')}</span></h2>
-   <div class="kpis" style="margin:0 0 14px">${kpi.map(k=>`<div class="kpi"><div class="n" style="font-size:20px">${k[1]}</div><div class="l">${k[0]} <span class="u">${k[2]}</span></div></div>`).join('')}</div>
+   <div class="kpis" style="margin:0 0 14px">${kpi.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="n">${k[1]}<span class="u">${k[2]}</span></div></div>`).join('')}</div>
    <h3 class="sec">이번 분기 핵심 점검</h3>${alerts||'<div class="chkitem">✅ 주요 항목 양호</div>'}</div>`;
 
  // ── 법정교육·자격갱신 ──
  let eduRows='';
  ['1차','2차','3차'].forEach(c=>{ const x=edu[c]; if(!x) return; const done=x.remaining===0; const pct=Math.min(100,Math.round(x.total/x.req_total*100));
    eduRows+=`<tr><td>건축사 실무교육 ${c}</td><td>${esc(x.reg_date||'')}~${esc(x.renew_date||'')}</td><td class="num">${x.total}/${x.req_total}h</td><td>${done?'<span class="pill ok">이수완료</span>':`<span class="pill due">진행 ${pct}%</span>`}</td></tr>`; });
- let lawRows=(cfg.법정교육||[]).map(l=>{ const nd=_addYears(_parseDate(l.최근이수),l.주기년||0);
+ let lawRows=(cfg.법정교육||[]).map(l=>{ const nd=_due(l);
    return `<tr><td>${esc(l.구분)}</td><td class="muted" style="font-size:11px">${esc(l.근거)}</td><td>${esc(l.주기)}</td><td>${esc(l.최근이수)}</td><td>${_statusPill(nd)}</td></tr>`; }).join('');
- let posRows=(cfg.위촉직||[]).map(w=>{ const nd=_parseDate(w.임기만료); return `<tr><td>${esc(w.직위)}</td><td>${esc(w.임기시작)}~${esc(w.임기만료)}</td><td>${_statusPill(nd)}</td></tr>`; }).join('');
+ let posRows=(cfg.위촉직||[]).map(w=>{ const nd=_parseDate(w.임기만료); return `<tr><td>${esc(w.직위)}</td><td><span class="nw">${esc(w.임기시작)}~</span><span class="nw">${esc(w.임기만료)}</span></td><td>${_statusPill(nd)}</td></tr>`; }).join('');
  sec['법정교육']=`<div class="card"><h2>⚠ 법정교육 · 자격 갱신 점검</h2>
    <h3 class="sec">건축사 실무교육 이수현황 (엑셀 자동)</h3>
    <table><thead><tr><th>구분</th><th>주기</th><th>이수</th><th>상태</th></tr></thead><tbody>${eduRows}</tbody></table>
@@ -452,7 +494,7 @@ function renderQuarterly(C, D){
  const eduCerts=((C.categories&&C.categories.교육)||[]).filter(x=>x.assoc==='교육수료');
  const byYear={}; eduCerts.forEach(x=>{ const y=(x.date||'').slice(0,4); if(y) byYear[y]=(byYear[y]||0)+1; });
  const ys=Object.keys(byYear).sort(); const ymax=Math.max(1,...Object.values(byYear));
- const yearBars=ys.map(y=>`<div class="bar-row"><div class="lab" style="width:52px">${y}</div><div class="bar-track"><div class="bar-fill" style="width:${byYear[y]/ymax*100}%;background:var(--blue)">${byYear[y]}</div></div></div>`).join('');
+ const yearBars=ys.map(y=>`<div class="bar-row"><div class="lab" style="width:52px">${y}</div><div class="bar-track"><div class="bar-fill" style="width:${byYear[y]/ymax*82}%;background:var(--blue)"></div><b>${byYear[y]}</b></div></div>`).join('');
  const recent=eduCerts.filter(x=>x.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12)
    .map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.title)}</td><td>${x.file?`<a href="${x.file}" target="_blank">원본 ↗</a>`:'—'}</td></tr>`).join('');
  sec['교육분석']=`<div class="card"><h2>교육이수 이력 · 분석 <span class="cnt">수료증 ${eduCerts.length}건 · 인정 ${(s.교육인정시간||0).toLocaleString()}h</span></h2>
@@ -464,9 +506,9 @@ function renderQuarterly(C, D){
  const P=cfg.PQ||{};
  let cmpRows=(P.분야비교||[]).map(r=>`<tr><td>${esc(r.구분)}</td><td class="num">${r.건축?r.건축.toLocaleString():''}</td><td class="num">${r.기계?r.기계.toLocaleString():''}</td><td>${esc(r.등급)}</td><td class="muted">${esc(r.점수||'')}</td></tr>`).join('');
  const kmax=Math.max(1,...(P.공사종류||[]).map(x=>x.일수));
- let kindBars=(P.공사종류||[]).map(k=>`<div class="bar-row"><div class="lab" style="width:130px;font-size:11px">${esc(k.종류)}</div><div class="bar-track"><div class="bar-fill" style="width:${k.일수/kmax*100}%;background:var(--c-설계)">${k.일수.toLocaleString()}</div></div></div>`).join('');
+ let kindBars=(P.공사종류||[]).map(k=>`<div class="bar-row"><div class="lab" style="width:150px">${esc(k.종류)}</div><div class="bar-track"><div class="bar-fill" style="width:${k.일수/kmax*82}%;background:var(--c-설계)"></div><b>${k.일수.toLocaleString()}</b></div></div>`).join('');
  const dmax=Math.max(1,...(P.담당업무||[]).map(x=>x.일수));
- let dutyBars=(P.담당업무||[]).map(k=>`<div class="bar-row"><div class="lab" style="width:150px;font-size:11px">${esc(k.업무)}</div><div class="bar-track"><div class="bar-fill" style="width:${k.일수/dmax*100}%;background:var(--c-감리)">${k.일수.toLocaleString()}</div></div></div>`).join('');
+ let dutyBars=(P.담당업무||[]).map(k=>`<div class="bar-row"><div class="lab" style="width:150px">${esc(k.업무)}</div><div class="bar-track"><div class="bar-fill" style="width:${k.일수/dmax*82}%;background:var(--c-감리)"></div><b>${k.일수.toLocaleString()}</b></div></div>`).join('');
  sec['PQ']=`<div class="card"><h2>PQ 입찰 경력 점검 <span class="cnt">기준일 ${esc(P.asof||cfg.asof||'')}</span></h2>
    <h3 class="sec">건축 vs 기계 분야 인정일수</h3>
    <table><thead><tr><th>구분</th><th>건축</th><th>기계</th><th>등급</th><th>점수</th></tr></thead><tbody>${cmpRows}</tbody></table>
@@ -477,7 +519,7 @@ function renderQuarterly(C, D){
  // ── 분기 체크리스트 (자동 액션) ──
  let chk=[];
  if(e3&&e3.remaining>0) chk.push(`🟡 [최우선] 건축사 실무교육 3차 ${e3.total}/${e3.req_total}h — 평균 8h/년 이수(윤리${e3.ethics}·전문${e3.expert}·자기계발${e3.selfdev})`);
- (cfg.법정교육||[]).forEach(l=>{ const nd=_addYears(_parseDate(l.최근이수),l.주기년||0); const mo=_monthsBetween(new Date(),nd); if(mo<=6) chk.push(`🟡 ${l.구분} 갱신 임박/초과 — 기한 ${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,'0')}`); });
+ (cfg.법정교육||[]).forEach(l=>{ const nd=_due(l); const mo=_monthsBetween(new Date(),nd); if(mo<=6) chk.push(`🟡 ${l.구분} 갱신 임박/초과 — 기한 ${nd.getFullYear()}-${String(nd.getMonth()+1).padStart(2,'0')}`); });
  (cfg.위촉직||[]).forEach(w=>{ const nd=_parseDate(w.임기만료); const mo=_monthsBetween(new Date(),nd); if(mo<=6&&mo>=0) chk.push(`🟡 ${w.직위} 임기만료 임박(${w.임기만료}) — 연임/재위촉 검토`); });
  chk.push('🔵 [경력] 새 엑셀(VER↑) → A.경력자료 저장 후 대시보드_갱신.bat 실행');
  chk.push('🔵 [증명서] 신규 발급 협회 증명서 → 02.경력증명 해당 폴더 저장');
@@ -519,6 +561,7 @@ function doSearch(){
  el('qbody').innerHTML=rows.slice(0,400).map(r=>`<tr><td>${tag(r.category)}</td><td>${esc(r.start)}~${esc(r.end)}</td>
    <td>${esc(r.name)}</td><td>${esc(r.client)}</td><td>${esc(r.subfield||r.field)}</td><td>${esc(r.duty)}</td>
    <td class="num">${r.days||''}</td></tr>`).join('')+(rows.length>400?`<tr><td colspan="7" class="muted">…상위 400건만 표시 (검색어를 좁혀주세요)</td></tr>`:'');
+ rowCards(el('p-검색'));
 }
 // 필터 헬퍼
 function filt(inp,cat){const q=inp.value.toLowerCase();document.querySelectorAll('#tb-'+cat+' tr').forEach(tr=>{tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none';});}
@@ -531,11 +574,27 @@ if(window.CAREER_DATA){boot(window.CAREER_DATA);}
 else{fetch('data/career-data.json').then(r=>r.json()).then(boot).catch(e=>{
   el('meta').innerHTML='<span style="color:#ffd">데이터 로드 실패 — convert.py로 data/career-data.js 생성 필요</span>';});}
 </script>
-<style>
-.pdfbtn-float{position:fixed;right:18px;bottom:18px;z-index:99999;display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:linear-gradient(135deg,#1a2136,#2b3452);color:#fff;border:none;font:700 14px/1 "Malgun Gothic","맑은 고딕",sans-serif;padding:12px 20px;border-radius:8px;box-shadow:0 3px 10px rgba(20,30,60,.3)}
-.pdfbtn-float:hover{filter:brightness(1.14)}
-@media print{.pdfbtn-float{display:none!important}}
+<style id="mm-foot-css">
+body>.wrap{display:flow-root}
+footer.mm-foot{position:relative;z-index:1;border-top:1px solid #e4e9f0;background:#fff;padding:20px 0;margin-top:10px;text-align:left}
+.mm-foot .foot-inner{width:min(var(--mw),100% - 48px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.mm-foot .foot-nm{font-weight:900;font-size:13px;color:#8a4d28;letter-spacing:.06em}
+.mm-foot .foot-desc{font-size:11px;color:#566274;line-height:1.6}
+.mm-foot .foot-copy{font-size:11px;color:#566274;font-family:'DM Mono',ui-monospace,monospace}
+#mm-hub~footer.mm-foot{padding-bottom:58px}
+@media screen and (max-width:760px){.mm-foot .foot-inner{width:calc(100% - 24px)}}
+@media print{footer.mm-foot{display:none!important}}
 </style>
-<button class="pdfbtn-float" onclick="window.print()" title="PDF로 저장 / 인쇄">📄 PDF 저장</button>
+<footer class="mm-foot no-print">
+  <div class="foot-inner">
+    <div>
+      <div class="foot-nm" id="footNm">MANMIN CAREER</div>
+      <div class="foot-desc">경력 종합 대시보드 | 만민경력DATE 마스터 엑셀 · 협회 경력증명서 · 교육 수료증 · 분기(1·4·7·10월) 갱신</div>
+    </div>
+    <div class="foot-copy">ARCHITECT KIM MANMIN © 2026 · 무단 복제 · 재배포 금지</div>
+  </div>
+</footer>
+<script>document.getElementById('footNm').textContent='MANMIN CAREER '+((/VER\.\d+/i.exec(((window.CAREER_DATA||{}).meta||{}).source||'')||[''])[0]);</script>
+<script id="mm-foot-stick">!function(){if(!window.__mmFootStick){window.__mmFootStick=1;var e=null,t=0,n=0,o=0,i=!1;"loading"===document.readyState?document.addEventListener("DOMContentLoaded",a):a()}function d(){var d;if((o=0,!i)&&((e=e&&e.isConnected?e:(d=document.querySelectorAll("footer")).length?d[d.length-1]:null)&&(t&&(e.style.marginTop="",t=0),"none"!==getComputedStyle(e).display))){n=parseFloat(getComputedStyle(e).marginTop)||0;var r=document.documentElement.clientHeight||window.innerHeight,a=e.getBoundingClientRect().bottom+(window.pageYOffset||0)+function(e){for(var t=0,n=e.parentElement;n&&n!==document.documentElement;n=n.parentElement){var o=getComputedStyle(n);t+=(parseFloat(o.paddingBottom)||0)+(parseFloat(o.borderBottomWidth)||0)+(parseFloat(o.marginBottom)||0)}return t+(parseFloat(getComputedStyle(e).marginBottom)||0)}(e),m=Math.floor(r-a);m>0&&(t=m,e.style.marginTop=n+m+"px")}}function r(){o||(o=requestAnimationFrame(d))}function a(){if(d(),window.ResizeObserver){var n=new ResizeObserver(r);n.observe(document.body);for(var o=document.body.firstElementChild;o;o=o.nextElementSibling)"SCRIPT"!==o.tagName&&"STYLE"!==o.tagName&&n.observe(o)}window.addEventListener("resize",r),window.addEventListener("orientationchange",r),window.addEventListener("load",r),document.addEventListener("click",function(){setTimeout(r,60),setTimeout(r,400)},!0),document.fonts&&document.fonts.ready&&document.fonts.ready.then(r),window.addEventListener("beforeprint",function(){i=!0,e&&t&&(e.style.marginTop="",t=0)}),window.addEventListener("afterprint",function(){i=!1,r()})}}();</script>
 </body>
 </html>
