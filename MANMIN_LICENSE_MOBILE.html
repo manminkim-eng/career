@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#1f0d1b"/>
+<meta name="theme-color" content="#1b2750"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
 <meta name="format-detection" content="telephone=no"/>
 <title>자격·면허 대시보드 (휴대폰) | 김만민 건축사</title>
 <style>
@@ -13,17 +14,17 @@
    · 자바스크립트 없이 전체 내용 표시 — 필터·번호가리기는 CSS만으로 동작
    · 기준일 2026-07-27 / 출처 국가기술자격취득확인서25.pdf 외
    ============================================================ */
-:root{--h0:#1f0d1b;--h1:#3f1a36;--h2:#6b2c57;--h3:#6e4a35;--pt:#e3c27a;--pd:#b08a35;--ac:#6b2c57;--num:#4a1d3e;--soft:#f5edf2;--hs:#ead9e4;--bg:#faf7f9;--ink:#0f172a;--sub:#655662;--grid:#ebe0e7;--axis:#c6b3c0;--mw:1200px;--sh:0 1px 6px rgba(31,13,27,.07);color-scheme:light}
+:root{--h0:#141d3d;--h1:#1b2750;--h2:#1b2750;--h3:#1b2750;--pt:#e89c07;--pd:#e89c07;--ac:#23408f;--num:#1b2750;--soft:#e9edf7;--hs:#cfd7ee;--bg:#f3f5fa;--ink:#1b2750;--sub:#4b567c;--grid:#cdd4e6;--axis:#a9b4d0;--mw:1200px;--sh:0 1px 6px rgba(27,39,80,.07);color-scheme:light}
 @media screen and (min-width:1600px){:root{--mw:1520px}}@media screen and (min-width:2200px){:root{--mw:2040px}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif!important;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
+body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif!important;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.01em}
 a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{width:min(var(--mw),100% - 40px);margin:0 auto}
 .mmh{background:linear-gradient(90deg,var(--h0),var(--h1) 45%,var(--h2) 78%,var(--h3));color:#fff;position:sticky;top:calc(-1*var(--ht,0px));z-index:50}
 .mmh-top{display:flex;justify-content:space-between;gap:12px 24px;align-items:center;padding:18px 0 12px;min-height:106px}.brand{display:flex;gap:14px;align-items:center;min-width:0}.lp{display:none}
-.mmh-eye{font-size:12px;font-weight:800;letter-spacing:.09em;color:var(--pt);line-height:1.5}
-.mmh h1{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.mmh-eye{font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--pt);line-height:1.5}
+.mmh h1{font-size:25px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
 .mmh .sub{font-size:13px;color:var(--hs);margin-top:2px}
 .mmh-r{display:flex;align-items:center;gap:8px;flex:none}
 .logo{height:46px;width:auto;flex:none;display:block}
@@ -32,12 +33,12 @@ nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav.tabs::-we
 nav.tabs a{flex:none;display:flex;align-items:center;min-height:46px;border-bottom:3px solid transparent;border-radius:10px 10px 0 0;color:var(--hs);font:700 14px/1.5 inherit;font-family:inherit;padding:10px 15px;white-space:nowrap;text-decoration:none}
 nav.tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
 nav.tabs a.on{color:#fff;background:rgba(255,255,255,.16);border-bottom-color:var(--pt)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #2a78d6;outline-offset:2px}.mmh a:focus-visible,.mmh button:focus-visible{outline-color:var(--pt);outline-offset:-2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #23408f;outline-offset:2px}.mmh a:focus-visible,.mmh button:focus-visible{outline-color:var(--pt);outline-offset:-2px}
 .mms{background:var(--h0);color:var(--hs);font-size:13px}.mms .wrap{padding:8px 0;display:flex;flex-wrap:wrap;gap:4px 22px}
 .mms b{color:var(--pt);font-weight:700;font-variant-numeric:tabular-nums}
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:14px 0}
 .kpi{background:#fff;border:1px solid var(--grid);border-top:3px solid var(--pd);border-radius:12px;padding:14px 14px 12px;box-shadow:var(--sh);min-width:0}
-.kpi .l{font-size:13px;color:var(--sub)}.kpi .n{font-size:27px;font-weight:800;color:var(--num);line-height:1.3;letter-spacing:-.02em;white-space:nowrap}
+.kpi .l{font-size:13px;color:var(--sub)}.kpi .n{font-size:27px;font-weight:700;color:var(--num);line-height:1.3;letter-spacing:-.02em;white-space:nowrap}
 .kpi .u{font-size:13px;font-weight:600;color:var(--sub);margin-left:3px;letter-spacing:0}.kpi .s{font-size:12.5px;color:var(--sub)}
 .card{background:#fff;border:1px solid var(--grid);border-radius:12px;padding:0 18px 16px;box-shadow:var(--sh);min-width:0;scroll-margin-top:62px}
 .card>h2{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;border-radius:11px 11px 0 0;font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.01em;padding:10px 18px;margin:0 -18px 14px}
@@ -51,7 +52,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .due{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--grid)}
 .due:last-child{border:0}.due b{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--num)}
 footer.mm-foot{border-top:1px solid var(--grid);background:#fff;padding:20px 0;margin-top:10px}
-.mm-foot .t{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.mm-foot .foot-nm{font-weight:900;font-size:13px;letter-spacing:.06em}.mm-foot small{font-size:11px;color:var(--sub)}
+.mm-foot .t{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}.mm-foot .foot-nm{font-weight:700;font-size:13px;letter-spacing:.06em}.mm-foot small{font-size:11px;color:var(--sub)}
 .mm-foot dl{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:12px}.mm-foot dt{font-size:12.5px;color:var(--sub)}.mm-foot dd{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.mm-foot p{font-size:12.5px;color:var(--sub);margin-top:12px}
 body>.wrap{display:flow-root}
 @media screen and (max-width:1080px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.g>*,.g>.s8,.g>.s7,.g>.s5,.g>.s4{grid-column:1/-1}}
@@ -78,7 +79,7 @@ body>.wrap{display:flow-root}
 .lic,.c{--f:#3a67c8;border:1px solid var(--grid);border-left:4px solid var(--f);border-radius:10px;padding:13px 15px;background:#fff;min-width:0}
 .c.mech{--f:#0f766e}.c.safe{--f:#b91c1c}.c.civil{--f:#15803d}.c.intl{--f:#c2410c}.c.old{--f:#94a3b8;background:var(--bg)}.lic.expired{background:var(--bg)}
 .lic-top,.ct{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.lic-nm,.nm{font-size:15.5px;font-weight:800;color:var(--num);line-height:1.35}.en{font-size:12.5px;color:var(--sub)}
+.lic-nm,.nm{font-size:15.5px;font-weight:700;color:var(--num);line-height:1.35}.en{font-size:12.5px;color:var(--sub)}
 .lic-fld,.fl{flex:none;font-size:12px;font-weight:700;color:var(--f);border:1px solid currentColor;border-radius:6px;padding:1px 8px}
 .lic-meta>div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.lic-meta dt{flex:none}.lic-meta{margin-top:9px;padding-top:9px;border-top:1px solid var(--grid);font-size:13px}
 .lic-meta dt{color:var(--sub)}.lic-meta dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
@@ -95,7 +96,7 @@ body>.wrap{display:flow-root}
 .gr-fl,.gi b{display:block;font-size:14px;font-weight:700;color:var(--num);margin-bottom:4px}.gr-gd,.gi span{font-size:12px;font-weight:700;color:var(--ac);background:var(--soft);border-radius:6px;padding:2px 8px;display:inline-block}
 #extra{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.ex{padding:9px 0;border-bottom:1px solid var(--grid)}.ex:last-child{border:0}.ex b{color:var(--num)}.ex p{font-size:12.5px;color:var(--sub)}
 .tl-it,.ti{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--grid)}.tl-it:last-child,.ti:last-child{border:0}
-.tl-yr,.ty{font-weight:800;color:var(--num);font-variant-numeric:tabular-nums}.tl-bd,.tb{font-size:13.5px}
+.tl-yr,.ty{font-weight:700;color:var(--num);font-variant-numeric:tabular-nums}.tl-bd,.tb{font-size:13.5px}
 .note,.dc{font-size:12.5px;color:var(--ink);line-height:1.7}details+details{border-top:1px solid var(--grid)}summary{cursor:pointer;font-weight:700;color:var(--num);padding:9px 0}
 .empty{text-align:center;padding:30px;color:var(--sub)}.mrow{margin:8px 0 12px}
 .fin{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
@@ -114,8 +115,8 @@ body>.wrap{display:flow-root}
 .mmh{--ht:92px}.mmh-top{height:92px;padding:0!important}html{scroll-behavior:smooth}.wrap{max-width:760px}.wrap>.card{margin-bottom:12px}</style>
 <!--MANMIN-DS--><style id="manmin-ds">/* MANMIN DS v1 2026-10-25 — manmin_ds.py */
 body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif}
-::selection{background:#e3c27a;color:#0f172a}
-#mm-hub{background:#2b4a8c!important;border:1px solid #e3c27a!important;font-family:Pretendard,'Malgun Gothic',sans-serif!important}
+::selection{background:#e89c07;color:#1b2750}
+#mm-hub{background:#1b2750!important;border:1px solid #e89c07!important;font-family:Pretendard,'Malgun Gothic',sans-serif!important}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><!--/MANMIN-DS-->
 </head>

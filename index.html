@@ -27,19 +27,19 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f0d1b">
+<meta name="theme-color" content="#1b2750">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="경력보드">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 2026-12-25 자두색(틀·크기는 대성 실행견적 웹앱과 같고 색만 다름, 청록은 업무일지 전용) */
-:root{--h0:#1f0d1b;--h1:#3f1a36;--h2:#6b2c57;--h3:#6e4a35;--pt:#e3c27a;--pd:#b08a35;--ac:#6b2c57;--num:#4a1d3e;--soft:#f5edf2;--hs:#ead9e4;
---bg:#faf7f9;--sf:#fff;--ink:#0f172a;--sub:#655662;--grid:#ebe0e7;--axis:#c6b3c0;--mw:1200px;--sh:0 1px 6px rgba(31,13,27,.07);
+/* 2026-12-26 홈페이지 색(manminkim-eng.github.io/KIMMANMIN :root 값) — 틀·크기는 12-25 그대로 */
+:root{--h0:#141d3d;--h1:#1b2750;--h2:#1b2750;--h3:#1b2750;--pt:#e89c07;--pd:#e89c07;--ac:#23408f;--num:#1b2750;--soft:#e9edf7;--hs:#cfd7ee;
+--bg:#f3f5fa;--sf:#fff;--ink:#1b2750;--sub:#4b567c;--grid:#cdd4e6;--axis:#a9b4d0;--mw:1200px;--sh:0 1px 6px rgba(27,39,80,.07);
 --c-설계:#3a67c8;--c-감리:#12a19a;--c-안전진단:#d9623a;--c-VE:#7a5cc6;--c-CM:#c98a00;--c-유지관리:#5b8c5a;--c-기타:#9aa4b2;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif!important;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
+body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif!important;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.01em}
 .wrap{width:min(var(--mw),100% - 40px);margin:0 auto}
 @media screen and (min-width:1600px){:root{--mw:1520px}}@media screen and (min-width:2200px){:root{--mw:2040px}}
 button,input,select,.viewbtn{font:inherit;color:inherit;background:var(--sf);border:1px solid var(--axis);border-radius:6px;padding:7px 10px;min-height:38px;max-width:100%}
@@ -49,8 +49,8 @@ button{cursor:pointer}
 .mmh-top{display:flex;justify-content:space-between;gap:12px 24px;align-items:center;padding:18px 0 12px;min-height:106px}
 .brand{display:flex;gap:14px;align-items:center;min-width:0}
 .logo{height:46px;width:auto;flex:none;display:block}.lp{display:none}
-.mmh-eye{font-size:12px;font-weight:800;letter-spacing:.09em;color:var(--pt);line-height:1.5}
-.mmh h1{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.mmh-eye{font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--pt);line-height:1.5}
+.mmh h1{font-size:25px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
 .mmh .sub{font-size:13px;color:var(--hs);margin-top:2px}
 .mmh-r{display:flex;align-items:center;gap:8px;flex:none}
 .mmh-r button{background:transparent;color:#fff;border-color:var(--hs);white-space:nowrap}
@@ -60,7 +60,7 @@ nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;border-radius:10px 10px 0 0;color:var(--hs);font-size:14px;font-weight:700;padding:10px 15px;min-height:46px;white-space:nowrap}
 nav.tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
 nav.tabs button.on{color:#fff;background:rgba(255,255,255,.16);border-bottom-color:var(--pt)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #2a78d6;outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #23408f;outline-offset:2px}
 .mmh button:focus-visible{outline-color:var(--pt)}nav.tabs button:focus-visible{outline-offset:-2px}
 .mms{background:var(--h0);color:var(--hs);font-size:13px}
 .mms .wrap{padding:8px 0;display:flex;flex-wrap:wrap;gap:4px 22px}
@@ -69,7 +69,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:14px 0}
 .kpi{background:var(--sf);border:1px solid var(--grid);border-top:3px solid var(--k,var(--pd));border-radius:12px;padding:14px 14px 12px;box-shadow:var(--sh);min-width:0}
 .kpi .l{font-size:13px;color:var(--sub)}
-.kpi .n{font-size:27px;font-weight:800;color:var(--num);line-height:1.3;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:27px;font-weight:700;color:var(--num);line-height:1.3;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .kpi .n .u{font-size:13px;font-weight:600;color:var(--sub);margin-left:3px;letter-spacing:0}
 .card .kpi{box-shadow:none}
 .card .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -132,7 +132,7 @@ span.pill.due{display:inline-block;border:0}
 .viewbtn{display:inline-block;background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600;cursor:pointer;text-decoration:none}
 .viewbtn.alt{background:var(--sf);color:var(--ink);border-color:var(--axis);font-weight:400}
 .awbtn{margin:4px 0 0;white-space:nowrap}
-#viewer{display:none;position:fixed;inset:0;z-index:1000;background:rgba(31,13,27,.95);flex-direction:column}
+#viewer{display:none;position:fixed;inset:0;z-index:1000;background:rgba(16,23,50,.95);flex-direction:column}
 #viewer.on{display:flex}
 #viewer .vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px}
 #viewer .vt{color:#fff;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
@@ -192,8 +192,8 @@ span.pill.due{display:inline-block;border:0}
 </style>
 <!--MANMIN-DS--><style id="manmin-ds">/* MANMIN DS v1 2026-10-25 — manmin_ds.py */
 body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif}
-::selection{background:#e3c27a;color:#0f172a}
-#mm-hub{background:#2b4a8c!important;border:1px solid #e3c27a!important;font-family:Pretendard,'Malgun Gothic',sans-serif!important}
+::selection{background:#e89c07;color:#1b2750}
+#mm-hub{background:#1b2750!important;border:1px solid #e89c07!important;font-family:Pretendard,'Malgun Gothic',sans-serif!important}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><!--/MANMIN-DS-->
 </head>
@@ -315,7 +315,7 @@ function drawYears(){
  const box=el('ych'); if(!box||!box.clientWidth) return;
  const W=box.clientWidth,H=W<600?210:290,L=30,B=22,T=20,Y=window._Y,mx=Math.max(...Y.map(r=>r.t)),top=Math.ceil(mx/50)*50;
  const sw=(W-L)/Y.length,bw=Math.min(24,sw*.72),sy=v=>(H-B)-(H-B-T)*v/top; let g='';
- for(let v=0;v<=top;v+=50) g+=`<line x1="${L}" x2="${W}" y1="${sy(v)}" y2="${sy(v)}" stroke="#ebe0e7"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end">${v}</text>`;
+ for(let v=0;v<=top;v+=50) g+=`<line x1="${L}" x2="${W}" y1="${sy(v)}" y2="${sy(v)}" stroke="#cdd4e6"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end">${v}</text>`;
  const mi=Y.findIndex(r=>r.t===mx);
  Y.forEach((r,i)=>{const x=L+sw*i+(sw-bw)/2;let a=0;const ks=r.v.map((n,k)=>[n,k]).filter(z=>z[0]);
   ks.forEach(([n,k],j)=>{const y1=sy(a),y2=sy(a+n);a+=n;const h=Math.max(1,y1-y2-(j<ks.length-1&&y1-y2>4?2:0)),y=y1-h,q=j===ks.length-1?Math.min(4,h,bw/2):0;
@@ -581,7 +581,7 @@ else{fetch('data/career-data.json').then(r=>r.json()).then(boot).catch(e=>{
 body>.wrap{display:flow-root}
 footer.mm-foot{position:relative;z-index:1;border-top:1px solid var(--grid);background:var(--sf);padding:20px 0;margin-top:10px}
 .mm-foot .t{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
-.mm-foot .foot-nm{font-weight:900;font-size:13px;letter-spacing:.06em}
+.mm-foot .foot-nm{font-weight:700;font-size:13px;letter-spacing:.06em}
 .mm-foot small{font-size:11px;color:var(--sub)}
 .mm-foot dl{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:12px}
 .mm-foot dt{font-size:12.5px;color:var(--sub)}.mm-foot dd{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
