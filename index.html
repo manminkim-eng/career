@@ -304,7 +304,7 @@ function renderOverview(D){
      <tr><td>엔지니어링</td><td>설비 특급 · 건설(구조) 고급</td></tr>
      <tr><td>소방기술자</td><td>기계 특급 · 전기 특급</td></tr>
      <tr><td>VE</td><td>국제공인 CVS · VMP</td></tr>${(cfg.포상||[]).map(a=>`<tr><td>포상</td><td>${esc(a.수여기관)} ${esc(a.종류)} · ${esc(a.일자)} · ${esc(a.공적)}${a.공개이미지?` <button class="viewbtn awbtn" onclick="openViewer('${jstr(a.공개이미지)}','${jstr(a.수여기관+' '+a.종류)}')">상장 보기</button>`:''}</td></tr>`).join('')}</table>
-     <div class="btns"><a class="viewbtn" href="MANMIN_LICENSE_DASHBOARD.html" target="_blank">자격·면허 상세 (PC)</a><a class="viewbtn alt" href="MANMIN_LICENSE_MOBILE.html" target="_blank">자격·면허 상세 (휴대폰)</a></div></div>
+     <div class="btns"><a class="viewbtn" href="MANMIN_LICENSE_DASHBOARD.html" target="_blank">자격·면허 상세</a></div></div>
    <div class="card s5"><h2>다가오는 기한 <span class="cnt">가까운 순 ${dues.length}건</span></h2>${dueRows||'<p class="muted">-</p>'}</div>
   </div>
 `;
